@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei jeder neuen Version der App die Nummer hier erhöhen (v1 -> v2 ...).
-const CACHE = 'spieltisch-v1';
+const CACHE = 'spieltisch-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

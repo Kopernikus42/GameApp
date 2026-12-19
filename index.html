@@ -62,7 +62,7 @@ nav.tabs button[aria-selected=true] span{font-weight:700}
 input[type=text],input[type=number],textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);font-size:16px}
 textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 label.f{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:5px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:5px}
 .seg button{min-height:44px;border-radius:12px;font-weight:650;font-size:14px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:4px}
 .seg button small{font-weight:500;font-size:11px;opacity:.85}
 .seg button[aria-pressed=true]{background:var(--c2);color:var(--on2)}
@@ -213,7 +213,6 @@ details.h img{width:100%;border-radius:10px;margin:8px 0}
     <div class="seg" id="modes" role="group" aria-label="Auswertungsmodus">
       <button data-m="mein" aria-pressed="true">Mein Blatt<small>ein Spieler</small></button>
       <button data-m="alle" aria-pressed="false">Alle Spieler<small>reihum ansagen</small></button>
-      <button data-m="foto" aria-pressed="false">Foto<small>ein Blatt</small></button>
     </div>
     <div id="modeBody" style="margin-top:10px"></div>
 
@@ -295,6 +294,7 @@ let S={view:'spiel',game:store.get('game','faraway'),mode:'mein',
 };
 const draft=store.get('draft',null);
 if(draft&&draft.mein){S=Object.assign(S,draft,{view:S.view});for(const o of [S.mein,S.foto])if(o&&o.name==='Ich')o.name='Spieler 1';if(S.alle&&S.alle.players)S.alle.players=S.alle.players.map((p,i)=>p==='Kevin'?'Spieler '+(i+1):p)}
+if(S.mode==='foto')S.mode='mein';
 const hot=window.claude?.hot;
 const saveDraft=()=>{const d={game:S.game,mode:S.mode,mein:S.mein,foto:Object.assign({},S.foto,{img:null}),alle:S.alle};store.set('draft',d)};
 hot?.snapshot?.(()=>S);
@@ -497,7 +497,6 @@ function renderAlle(){
 function renderMode(){
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   if(S.mode==='mein')renderMein(S.mein,false);
-  else if(S.mode==='foto')renderMein(S.foto,true);
   else renderAlle();
 }
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveDraft();renderMode()};
@@ -579,7 +578,7 @@ function fixGap(){try{const st=matchMedia('(display-mode: standalone)').matches|
   const g=Math.max(0,Math.round(screen.height-window.innerHeight));const r=document.documentElement.style;
   r.setProperty('--gap',(g>0&&g<80?g:0)+'px');fit()}catch(e){}}
 addEventListener('resize',fixGap);
-const APP_VERSION='1.4';
+const APP_VERSION='0.5';
 function start(){setTimeout(fixGap,50);$('ver').textContent='Version '+APP_VERSION+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' · installierte App':'');
   applyLayout();renderLayout();renderGames();renderMode();renderHist();renderRules();
   go(location.hash.slice(1)||'spiel');

@@ -1,10 +1,18 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei jeder neuen Version der App die Nummer hier erhöhen.
-const CACHE = 'spieltisch-v5';
+const CACHE = 'spieltisch-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
+// Holt eine Datei frisch vom Server: der Zeitstempel umgeht den Zwischenspeicher
+// von GitHub Pages (bis zu 10 Minuten) und den des Browsers.
+const fresh = url => {
+  const u = new URL(url, location.href);
+  u.searchParams.set('t', Date.now());
+  return fetch(u.href, { cache: 'no-store' });
+};
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fresh(f).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -22,7 +30,7 @@ self.addEventListener('fetch', e => {
   if (isPage) {
     // Seite: immer zuerst aus dem Netz (neueste Version), offline aus dem Speicher.
     e.respondWith(
-      fetch(req, { cache: 'no-store' })
+      fresh('./index.html')
         .then(r => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); } return r; })
         .catch(() => caches.match('./index.html'))
     );
@@ -32,7 +40,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.open(CACHE).then(async c => {
       const hit = await c.match(req, { ignoreSearch: true });
-      const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
+      const net = fresh(req.url).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
       return hit || net;
     })
   );

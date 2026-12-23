@@ -1,7 +1,7 @@
 {
-  "name": "Brettspiel-Begleiter",
-  "short_name": "Spieltisch",
-  "description": "Wertung und Regeln für Brettspiele, zuerst FarAway.",
+  "name": "Ausgespielt",
+  "short_name": "Ausgespielt",
+  "description": "Wertung und Regeln für Brett- und Kartenspiele, zuerst FarAway.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

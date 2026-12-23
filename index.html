@@ -339,7 +339,8 @@ const PRESETS=[{id:'dunkel',name:'Dunkel',base:'dark',c:['#E5484D','#F5C542','#3
 const CNAMES=['Farbe 1 (Spiel)','Farbe 2 (Auswertung)','Farbe 3 (Regeln)','Farbe 4 (Layout)'];
 const okLayout=l=>l&&typeof l==='object'&&BASES&&(l.base==='dark'||l.base==='light')&&Array.isArray(l.c)&&l.c.length===4&&l.c.every(c=>/^#[0-9a-fA-F]{6}$/.test(c));
 let L=store.get('layout',null);
-if(!okLayout(L))L={name:PRESETS[0].name,base:PRESETS[0].base,c:PRESETS[0].c.slice()};
+if(!okLayout(L)||(!store.get('layoutChosen',false)&&L.base!=='dark'))L={name:PRESETS[0].name,base:PRESETS[0].base,c:PRESETS[0].c.slice()};
+const markChosen=()=>store.set('layoutChosen',true);
 if(L&&L.base==='light'&&L.c&&L.c[1]==='#7A5BA6')L.c[1]='#D4A017';
 let myLayouts=store.get('layouts',[]);
 if(!Array.isArray(myLayouts))myLayouts=[];myLayouts=myLayouts.filter(okLayout);
@@ -365,19 +366,19 @@ function renderLayout(){
       <div class="row" style="justify-content:space-between"><b>${esc(p.name)}</b>${p.mine?`<button class="del" data-d="${p.id}" aria-label="Layout löschen" style="color:${b.mut};min-width:32px;min-height:32px">✕</button>`:`<span style="color:${b.mut};font-size:12px">${p.base==='dark'?'Dunkel':'Hell'}</span>`}</div>
       <div class="sw" style="background:${b.bg};padding:6px;border-radius:10px">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`}).join('');
   $('presets').querySelectorAll('.pre').forEach(el=>{
-    const pick=e=>{if(e.target.closest('.del'))return;const p=all.find(x=>x.id===el.dataset.p);L={name:p.name,base:p.base,c:p.c.slice()};applyLayout();renderLayout()};
+    const pick=e=>{if(e.target.closest('.del'))return;const p=all.find(x=>x.id===el.dataset.p);L={name:p.name,base:p.base,c:p.c.slice()};markChosen();applyLayout();renderLayout()};
     el.onclick=pick;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
   });
   $('presets').querySelectorAll('.del').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.d.slice(1);myLayouts.splice(i,1);store.set('layouts',myLayouts);renderLayout();toast('Layout gelöscht')});
   $('base').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===L.base));
   $('colors').innerHTML=L.c.map((c,i)=>`<label><input type="color" id="col${i}" value="${c}"><span>${CNAMES[i]}</span></label>`).join('');
-  L.c.forEach((c,i)=>{$('col'+i).oninput=e=>{L.c[i]=e.target.value.toUpperCase();applyLayout()};$('col'+i).onchange=renderLayout});
+  L.c.forEach((c,i)=>{$('col'+i).oninput=e=>{L.c[i]=e.target.value.toUpperCase();markChosen();applyLayout()};$('col'+i).onchange=renderLayout});
 }
-$('base').onclick=e=>{const b=e.target.closest('button');if(!b)return;L.base=b.dataset.b;applyLayout();renderLayout()};
+$('base').onclick=e=>{const b=e.target.closest('button');if(!b)return;L.base=b.dataset.b;markChosen();applyLayout();renderLayout()};
 $('lsave').onclick=()=>{const n=$('lname').value.trim()||'Eigenes Layout '+(myLayouts.length+1);
   const i=myLayouts.findIndex(x=>x.name===n);const l={name:n,base:L.base,c:L.c.slice()};
   if(i>=0)myLayouts[i]=l;else myLayouts.push(l);
-  store.set('layouts',myLayouts);L=Object.assign({},l,{c:l.c.slice()});applyLayout();$('lname').value='';renderLayout();toast('Layout „'+n+'“ gespeichert')};
+  store.set('layouts',myLayouts);L=Object.assign({},l,{c:l.c.slice()});markChosen();applyLayout();$('lname').value='';renderLayout();toast('Layout „'+n+'“ gespeichert')};
 
 /* ---------- Navigation ---------- */
 const TITLES={spiel:'Spiel',auswertung:'Auswertung',regeln:'Spielregeln',layout:'Layout'};
@@ -519,7 +520,7 @@ function renderAlle(){
     <tfoot><tr><td>Gesamt</td>${a.players.map((p,k)=>`<td>${tot(k)}</td>`).join('')}</tr></tfoot></table></div></div>
   <div class="row" style="margin-top:14px"><button class="btn ghost" id="edit">Korrigieren</button><button class="btn pri grow" id="savea" style="--acc:var(--c3);--on:var(--on3)">Wertung speichern</button></div>
   <button class="btn ghost full" id="newa" style="margin-top:10px">Neue Wertung, gleiche Spieler</button>`;
-  tied.forEach(r=>$('tb'+r.k).onchange=e=>{const n=parseInt(e.target.value,10);if(isNaN(n))delete a.tb[r.k];else a.tb[r.k]=n;saveDraft();renderAlle()});
+  if(tied.length>1)tied.forEach(r=>$('tb'+r.k).onchange=e=>{const n=parseInt(e.target.value,10);if(isNaN(n))delete a.tb[r.k];else a.tb[r.k]=n;saveDraft();renderAlle()});
   $('edit').onclick=()=>{a.phase='play';a.step=st.length-1;a.pi=0;renderAlle()};
   $('newa').onclick=()=>{a.phase='setup';a.v={};a.tb={};renderAlle();saveDraft()};
   $('savea').onclick=()=>{const rec={id:Date.now(),ts:Date.now(),game:S.game,mode:'alle',players:a.players.map((p,k)=>({name:p,v:Object.assign({},a.v[k]||{}),total:tot(k),tb:a.tb[k]}))};
@@ -611,7 +612,7 @@ function fixGap(){try{const st=matchMedia('(display-mode: standalone)').matches|
   const g=Math.max(0,Math.round(screen.height-window.innerHeight));const r=document.documentElement.style;
   r.setProperty('--gap',(g>0&&g<80?g:0)+'px');fit()}catch(e){}}
 addEventListener('resize',fixGap);
-const APP_VERSION='0.12';
+const APP_VERSION='0.13';
 function showErr(e){try{console.error(e);const d=document.createElement('div');d.className='errbox';d.textContent='Fehler: '+(e&&e.message||e);document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}catch(x){}}
 window.addEventListener('error',ev=>showErr(ev.error||ev.message));
 function start(){setTimeout(fixGap,50);$('ver').textContent='Version '+APP_VERSION+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' · installierte App':'');

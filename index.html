@@ -51,6 +51,8 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env
 .f7 .h span.now{outline:2px solid var(--c2);outline-offset:-1px}
 .f7 .h span.empty b{color:var(--mut)}
 .f7 .pl{cursor:pointer}
+.wins{font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
+.rank .wins{margin-left:6px}
 .f7 .pl .t b{color:var(--ink)}
 .gname{display:table;margin:0 auto;text-align:center;font-size:22px;padding:5px 22px;border:2px solid var(--line);border-radius:14px;background:var(--surf)}
 main{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
@@ -333,7 +335,7 @@ const GAMES={
   ]
   },
   flip7:{
-    icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4gPGRlZnM+IDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzRkI4QjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRjZGODYiLz48L2xpbmVhckdyYWRpZW50PiA8cGF0dGVybiBpZD0iaHQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuNyIgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjE4Ii8+PC9wYXR0ZXJuPiA8L2RlZnM+IDxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9InVybCgjYmcpIi8+IDxjbGlwUGF0aCBpZD0idCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBkPSJNNjAsNjIgTDE1NS4wLDYyLjAgTDE1My42LDc4LjVaIE02MCw2MiBMMTQ3LjgsOTguNCBMMTQwLjEsMTEzLjBaIE02MCw2MiBMMTI3LjIsMTI5LjIgTDExNC41LDEzOS44WiBNNjAsNjIgTDk2LjQsMTQ5LjggTDgwLjYsMTU0LjdaIE02MCw2MiBMNjAuMCwxNTcuMCBMNDMuNSwxNTUuNlogTTYwLDYyIEwyMy42LDE0OS44IEw5LjAsMTQyLjFaIE02MCw2MiBMLTcuMiwxMjkuMiBMLTE3LjgsMTE2LjVaIE02MCw2MiBMLTI3LjgsOTguNCBMLTMyLjcsODIuNlogTTYwLDYyIEwtMzUuMCw2Mi4wIEwtMzMuNiw0NS41WiBNNjAsNjIgTC0yNy44LDI1LjYgTC0yMC4xLDExLjBaIE02MCw2MiBMLTcuMiwtNS4yIEw1LjUsLTE1LjhaIE02MCw2MiBMMjMuNiwtMjUuOCBMMzkuNCwtMzAuN1ogTTYwLDYyIEw2MC4wLC0zMy4wIEw3Ni41LC0zMS42WiBNNjAsNjIgTDk2LjQsLTI1LjggTDExMS4wLC0xOC4xWiBNNjAsNjIgTDEyNy4yLC01LjIgTDEzNy44LDcuNVogTTYwLDYyIEwxNDcuOCwyNS42IEwxNTIuNyw0MS40WiIgZmlsbD0iIzdGRTBEMiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9InVybCgjaHQpIi8+IDxnIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDQgNjAgODQpIj48cmVjdCB4PSI0NyIgeT0iMTQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0OCIgcng9IjUiIGZpbGw9IiM4RTZCRDgiLz48cGF0aCBkPSJNNTEsMTkgSDU4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+IDxnIHRyYW5zZm9ybT0icm90YXRlKC0yMiA2MCA4NCkiPjxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQ4IiByeD0iNSIgZmlsbD0iIzNGRDBDMiIvPjxwYXRoIGQ9Ik01MSwxOSBINTgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4gPGcgdHJhbnNmb3JtPSJyb3RhdGUoMCA2MCA4NCkiPjxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQ4IiByeD0iNSIgZmlsbD0iI0ZGRjZFNCIvPjxwYXRoIGQ9Ik01MSwxOSBINTgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4gPGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNjAgODQpIj48cmVjdCB4PSI0NyIgeT0iMTQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0OCIgcng9IjUiIGZpbGw9IiNGMjYwNEUiLz48cGF0aCBkPSJNNTEsMTkgSDU4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+IDxnIHRyYW5zZm9ybT0icm90YXRlKDQ0IDYwIDg0KSI+PHJlY3QgeD0iNDciIHk9IjE0IiB3aWR0aD0iMjYiIGhlaWdodD0iNDgiIHJ4PSI1IiBmaWxsPSIjOUJEODRBIi8+PHBhdGggZD0iTTUxLDE5IEg1OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPiA8L2c+IDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsNikiPiA8cGF0aCBkPSJNMzcsMzkgSDgzIEw2Myw5NSBINDcgTDYzLDUzIEgzN1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUsNSkiIGZpbGw9IiMxNDEyMUMiIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+IDxwYXRoIGQ9Ik0zNywzOSBIODMgTDYzLDk1IEg0NyBMNjMsNTMgSDM3WiIgZmlsbD0iI0Y3QzYyRiIgc3Ryb2tlPSIjMTQxMjFDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHBhdGggZD0iTTcwLDUzIEw4MywzOSBMNjMsOTUgSDU2WiIgZmlsbD0iI0UwQTUxNSIvPjxwYXRoIGQ9Ik0zNyw1MyBINjMgTDY2LDQ1IEgzN1oiIGZpbGw9IiNFMEE1MTUiIG9wYWNpdHk9IjAiLz4gPHBhdGggZD0iTTM3LDM5IEg4MyBMNjMsOTUgSDQ3IEw2Myw1MyBIMzdaIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDEyMUMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPiA8cGF0aCBkPSJNNDEsNDMuNSBINzQiIHN0cm9rZT0iI0ZGRjJCMCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8L2c+IDxnIGZpbGw9IiNGRkY2QzgiIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPiA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEsODYpIHNjYWxlKDEuMikiIGQ9Ik0wLC01IEwxLjMsLTEuMyBMNSwwIEwxLjMsMS4zIEwwLDUgTC0xLjMsMS4zIEwtNSwwIEwtMS4zLC0xLjNaIi8+IDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5LDkwKSBzY2FsZSguOSkiIGQ9Ik0wLC01IEwxLjMsLTEuMyBMNSwwIEwxLjMsMS4zIEwwLDUgTC0xLjMsMS4zIEwtNSwwIEwtMS4zLC0xLjNaIi8+IDwvZz4gPC9zdmc+IA==',
+    icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4gPGRlZnM+IDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzRkI4QjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRjZGODYiLz48L2xpbmVhckdyYWRpZW50PiA8cGF0dGVybiBpZD0iaHQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuNyIgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjE4Ii8+PC9wYXR0ZXJuPiA8L2RlZnM+IDxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9InVybCgjYmcpIi8+IDxjbGlwUGF0aCBpZD0idCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBkPSJNNjAsNjIgTDE1NS4wLDYyLjAgTDE1My42LDc4LjVaIE02MCw2MiBMMTQ3LjgsOTguNCBMMTQwLjEsMTEzLjBaIE02MCw2MiBMMTI3LjIsMTI5LjIgTDExNC41LDEzOS44WiBNNjAsNjIgTDk2LjQsMTQ5LjggTDgwLjYsMTU0LjdaIE02MCw2MiBMNjAuMCwxNTcuMCBMNDMuNSwxNTUuNlogTTYwLDYyIEwyMy42LDE0OS44IEw5LjAsMTQyLjFaIE02MCw2MiBMLTcuMiwxMjkuMiBMLTE3LjgsMTE2LjVaIE02MCw2MiBMLTI3LjgsOTguNCBMLTMyLjcsODIuNlogTTYwLDYyIEwtMzUuMCw2Mi4wIEwtMzMuNiw0NS41WiBNNjAsNjIgTC0yNy44LDI1LjYgTC0yMC4xLDExLjBaIE02MCw2MiBMLTcuMiwtNS4yIEw1LjUsLTE1LjhaIE02MCw2MiBMMjMuNiwtMjUuOCBMMzkuNCwtMzAuN1ogTTYwLDYyIEw2MC4wLC0zMy4wIEw3Ni41LC0zMS42WiBNNjAsNjIgTDk2LjQsLTI1LjggTDExMS4wLC0xOC4xWiBNNjAsNjIgTDEyNy4yLC01LjIgTDEzNy44LDcuNVogTTYwLDYyIEwxNDcuOCwyNS42IEwxNTIuNyw0MS40WiIgZmlsbD0iIzdGRTBEMiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9InVybCgjaHQpIi8+IDxnIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgNjAgODYpIj48cmVjdCB4PSI0OCIgeT0iMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI0NCIgcng9IjUiIGZpbGw9IiM3Q0M4RjIiLz48cGF0aCBkPSJNNTIsMjMgSDU4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+IDxnIHRyYW5zZm9ybT0icm90YXRlKC0zMCA2MCA4NikiPjxyZWN0IHg9IjQ4IiB5PSIxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQ0IiByeD0iNSIgZmlsbD0iI0Y1OUEzQSIvPjxwYXRoIGQ9Ik01MiwyMyBINTgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4gPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDYwIDg2KSI+PHJlY3QgeD0iNDgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSIjMkU0RkE4Ii8+PHBhdGggZD0iTTUyLDIzIEg1OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgwIDYwIDg2KSI+PHJlY3QgeD0iNDgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSIjRkZFMDY2Ii8+PHBhdGggZD0iTTUyLDIzIEg1OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNSA2MCA4NikiPjxyZWN0IHg9IjQ4IiB5PSIxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQ0IiByeD0iNSIgZmlsbD0iI0E4MjQzQSIvPjxwYXRoIGQ9Ik01MiwyMyBINTgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4gPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzAgNjAgODYpIj48cmVjdCB4PSI0OCIgeT0iMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI0NCIgcng9IjUiIGZpbGw9IiNDOTk2MkUiLz48cGF0aCBkPSJNNTIsMjMgSDU4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+IDxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDYwIDg2KSI+PHJlY3QgeD0iNDgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSIjQjVFMDRBIi8+PHBhdGggZD0iTTUyLDIzIEg1OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPiA8L2c+IDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsNikiPiA8cGF0aCBkPSJNMzcsMzkgSDgzIEw2Myw5NSBINDcgTDYzLDUzIEgzN1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUsNSkiIGZpbGw9IiMxNDEyMUMiIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+IDxwYXRoIGQ9Ik0zNywzOSBIODMgTDYzLDk1IEg0NyBMNjMsNTMgSDM3WiIgZmlsbD0iI0Y3QzYyRiIgc3Ryb2tlPSIjMTQxMjFDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHBhdGggZD0iTTcwLDUzIEw4MywzOSBMNjMsOTUgSDU2WiIgZmlsbD0iI0UwQTUxNSIvPjxwYXRoIGQ9Ik0zNyw1MyBINjMgTDY2LDQ1IEgzN1oiIGZpbGw9IiNFMEE1MTUiIG9wYWNpdHk9IjAiLz4gPHBhdGggZD0iTTM3LDM5IEg4MyBMNjMsOTUgSDQ3IEw2Myw1MyBIMzdaIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDEyMUMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPiA8cGF0aCBkPSJNNDEsNDMuNSBINzQiIHN0cm9rZT0iI0ZGRjJCMCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8L2c+IDxnIGZpbGw9IiNGRkY2QzgiIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPiA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEsODYpIHNjYWxlKDEuMikiIGQ9Ik0wLC01IEwxLjMsLTEuMyBMNSwwIEwxLjMsMS4zIEwwLDUgTC0xLjMsMS4zIEwtNSwwIEwtMS4zLC0xLjNaIi8+IDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5LDkwKSBzY2FsZSguOSkiIGQ9Ik0wLC01IEwxLjMsLTEuMyBMNSwwIEwxLjMsMS4zIEwwLDUgTC0xLjMsMS4zIEwtNSwwIEwtMS4zLC0xLjNaIi8+IDwvZz4gPC9zdmc+IA==',
     name:'Flip 7',title:'FLIP <b class="y7">7</b>',noArrows:true,meta:'ab 3 Spieler · ca. 20 Min.',minP:2,maxP:12,kind:'rounds',target:200,
     rules:()=>[
     {id:'r-ziel',t:'Worum geht’s',c:'--c1',h:`<p>Ein Kartenspiel mit Nervenkitzel: In jeder Runde deckst du Karte für Karte auf und sammelst Punkte. Ziehst du aber eine <b>Zahl doppelt</b>, ist alles weg. Wer nach einer Runde als Erstes <b>200 Punkte</b> oder mehr hat, gewinnt.</p>
@@ -397,6 +399,8 @@ if(S.mode==='foto')S.mode='mein';
     if(!(f.r>=0&&f.r<f.rounds.length))f.r=Math.max(0,f.rounds.length-1);
     if(!(f.pi>=0&&f.pi<f.players.length))f.pi=0;
     if(!(f.target>0))delete f.target;
+    if(!(f.wins&&typeof f.wins.key==='string'&&isObj(f.wins.by)))f.wins=null;
+    if(typeof f.counted!=='string')f.counted=null;
     if(f.phase!=='setup'&&!f.rounds.length)f.phase='setup';
   }
 })();
@@ -613,6 +617,15 @@ function renderMode(){
 }
 
 /* ---------- Flip 7: Rundenwertung ---------- */
+const f7key=ps=>ps.map(p=>p.trim()).slice().sort().join('\u0001');
+function f7wins(a){if(!a.wins||a.wins.key!==f7key(a.players))a.wins={key:f7key(a.players),by:{}};return a.wins}
+function f7winCount(a,name){const w=a.wins&&a.wins.key===f7key(a.players)?a.wins.by:{};return w[name]||0}
+function f7award(a){const ts=a.players.map((p,k)=>f7tot(a,k)),mx=Math.max(...ts),lead=ts.map((t,k)=>t===mx?k:-1).filter(k=>k>=0);
+  const w=f7wins(a),win=lead.length===1?a.players[lead[0]]:null;
+  if(a.counted!=null&&a.counted!==win&&w.by[a.counted]>0)w.by[a.counted]--;
+  if(win&&a.counted!==win)w.by[win]=(w.by[win]||0)+1;
+  a.counted=win}
+function f7reset(a){a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';a.counted=null}
 const f7target=a=>a.target>0?a.target:GAMES.flip7.target;
 const f7tot=(a,k)=>a.rounds.reduce((t,rd)=>t+(+rd[k]||0),0);
 function f7next(a){for(let r=0;r<a.rounds.length;r++)for(let k=0;k<a.players.length;k++)if(a.rounds[r][k]==null)return {r,k};return null}
@@ -620,7 +633,7 @@ function renderF7(){
   const a=S.f7,g=G(),n=a.players.length;
   if(a.phase==='setup'){
     $('modeBody').innerHTML=`<div class="card stack">
-      <div><h3>Spieler und Reihenfolge</h3><p class="mut small" style="margin-top:4px">Nach jeder Runde tragt ihr in dieser Reihenfolge eure Punkte ein.</p></div>
+      <div><h3>Spieler und Reihenfolge</h3><p class="mut small" style="margin-top:4px">Nach jeder Runde tragt ihr in dieser Reihenfolge eure Punkte ein. Bleiben die Spieler gleich, zählt die App mit, wer wie oft gewonnen hat.</p></div>
       <div class="stack">${a.players.map((p,i)=>`<div class="row"><span class="badge" style="background:var(${PCOL(i)});color:var(${PCOL(i).replace('c','on')})">${i+1}</span><input type="text" class="grow" id="fn${i}" value="${esc(p)}" maxlength="20" aria-label="Name Spieler ${i+1}">
         <button class="btn ghost" data-up="${i}" aria-label="nach oben" style="padding:0;width:44px" ${i?'':'disabled'}>↑</button>
         <button class="btn ghost" data-rm="${i}" aria-label="entfernen" style="padding:0;width:44px" ${n>g.minP?'':'disabled'}>✕</button></div>`).join('')}</div>
@@ -632,7 +645,7 @@ function renderF7(){
     $('modeBody').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[a.players[i-1],a.players[i]]=[a.players[i],a.players[i-1]];renderF7();saveDraft()});
     $('ftarget').onchange=e=>{const v=parseInt(e.target.value,10);a.target=v>0?Math.min(v,9999):g.target;e.target.value=a.target;saveDraft()};
     $('faddp').onclick=()=>{a.players.push('Spieler '+(a.players.length+1));renderF7();saveDraft()};
-    $('fstart').onclick=()=>{a.players=a.players.map((p,i)=>p.trim()||'Spieler '+(i+1));a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';renderF7();saveDraft()};
+    $('fstart').onclick=()=>{a.players=a.players.map((p,i)=>p.trim()||'Spieler '+(i+1));f7wins(a);f7reset(a);renderF7();saveDraft()};
     return;
   }
   const tot=k=>f7tot(a,k);
@@ -646,10 +659,11 @@ function renderF7(){
       <div class="who" style="--pc:var(${PCOL(i)});--pon:var(${PCOL(i).replace('c','on')})"><div class="lbl">${esc(a.players[i])} · Runde ${r+1}</div>
         <div class="val"><b>${shown===''?'–':esc(shown)}</b><span class="small">${need>0?'noch '+need+' bis '+f7target(a):'Ziel erreicht'}</span></div></div>
       <div class="pad" id="fpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}">${d}</button>`).join('')}<button data-n="del" aria-label="Löschen">⌫</button><button data-n="0">0</button><button class="ok" data-n="ok">${last?'Runde fertig':'Weiter'}</button></div>
-      <div class="plist" id="fplist">${a.players.map((p,k)=>`<div class="pl ${k===i?'cur':''}" data-pi="${k}" role="button" tabindex="0"><span class="dot" style="background:var(${PCOL(k)})"></span><span class="n">${esc(p)}</span>
+      <div class="plist" id="fplist">${a.players.map((p,k)=>`<div class="pl ${k===i?'cur':''}" data-pi="${k}" role="button" tabindex="0"><span class="dot" style="background:var(${PCOL(k)})"></span><span class="n">${esc(p)}${f7winCount(a,p)?` <span class="wins" title="Siege">🏆${f7winCount(a,p)}</span>`:''}</span>
         <span class="h" aria-label="Punkte je Runde">${a.rounds.map((rd,x)=>{const hv=x===r&&k===i&&a.buf!==''?a.buf:rd[k];return `<span data-r="${x}" data-k="${k}" class="${x===r&&k===i?'now':''} ${hv==null?'empty':''}" title="Runde ${x+1}"><small>${x+1}</small><b>${hv!=null?hv:'·'}</b></span>`}).join('')}</span>
         <span class="t">Σ <b>${tot(k)}</b>${tot(k)===lead&&lead>0?' ★':''}</span></div>`).join('')}</div>
-      <button class="btn ghost full" id="fend" style="margin-top:10px">Partie jetzt beenden</button>
+      <div class="row" style="margin-top:10px"><button class="btn ghost grow" id="frestart">Neu starten</button><button class="btn ghost grow" id="fend">Partie beenden</button></div>
+      <button class="btn ghost full" id="fplayers" style="margin-top:8px">Spieler ändern</button>
     </div>`;
     $('fplist').querySelectorAll('.h').forEach(h=>{h.scrollLeft=h.scrollWidth});
     const setVal=x=>{a.rounds[a.r][a.pi]=+x};
@@ -660,7 +674,7 @@ function renderF7(){
       if(nx){a.r=nx.r;a.pi=nx.k}
       else{
         const ts=a.players.map((p,k)=>tot(k)),mx=Math.max(...ts);
-        if(mx>=f7target(a)&&ts.filter(t=>t===mx).length===1){a.phase='done'}
+        if(mx>=f7target(a)&&ts.filter(t=>t===mx).length===1){a.phase='done';f7award(a)}
         else{a.rounds.push(a.players.map(()=>null));a.r=a.rounds.length-1;a.pi=0;if(mx>=f7target(a))toast('Gleichstand an der Spitze, es geht weiter')}
       }
       saveDraft();renderF7();
@@ -678,25 +692,30 @@ function renderF7(){
       else if(a.r>0){if(a.r===a.rounds.length-1&&a.rounds[a.r].every(v=>v==null))a.rounds.pop();a.r--;a.pi=n-1}
       else if(a.rounds[0].every(v=>v==null)){a.phase='setup'}
       renderF7();saveDraft()};
+    $('frestart').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich neu? Nochmal tippen';b.style.color='var(--c1)';return}
+      f7reset(a);saveDraft();renderF7();toast('Neue Partie, gleiche Spieler')};
+    $('fplayers').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Partie verwerfen? Nochmal tippen';b.style.color='var(--c1)';return}
+      a.buf='';a.counted=null;a.phase='setup';saveDraft();renderF7()};
     $('fend').onclick=()=>{if(a.buf!=='')setVal(a.buf);a.buf='';
       if(a.rounds.length>1&&a.rounds[a.rounds.length-1].every(v=>v==null))a.rounds.pop();
-      a.rounds=a.rounds.map(rd=>rd.map(v=>v==null?0:v));a.phase='done';saveDraft();renderF7()};
+      a.rounds=a.rounds.map(rd=>rd.map(v=>v==null?0:v));a.phase='done';f7award(a);saveDraft();renderF7()};
     return;
   }
   // Ergebnis
   const res=a.players.map((p,k)=>({k,name:p,total:tot(k)})).sort((x,y)=>y.total-x.total);
   $('modeBody').innerHTML=`<h2 style="margin-bottom:4px">Ergebnis nach ${a.rounds.length} ${a.rounds.length===1?'Runde':'Runden'}</h2><p class="mut small" style="margin-bottom:12px">Punktelimit ${f7target(a)}</p>
-  <div class="podium">${res.map((r,x)=>`<div class="rank ${x===0?'first':''}"><span class="pos">${x+1}.</span><span><b>${esc(r.name)}</b></span><span class="sc">${r.total}</span></div>`).join('')}</div>
+  <div class="podium">${res.map((r,x)=>`<div class="rank ${x===0?'first':''}"><span class="pos">${x+1}.</span><span><b>${esc(r.name)}</b><br><span class="small">${f7winCount(a,r.name)===1?'1 Sieg':f7winCount(a,r.name)+' Siege'}</span></span><span class="sc">${r.total}</span></div>`).join('')}</div>
   <div class="card" style="margin-top:14px;padding:10px"><div class="scroll"><table><thead><tr><th>Runde</th>${a.players.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead>
     <tbody>${a.rounds.map((rd,x)=>`<tr><td>${x+1}</td>${rd.map(v=>`<td>${nz(v,0)}</td>`).join('')}</tr>`).join('')}</tbody>
     <tfoot><tr><td>Gesamt</td>${a.players.map((p,k)=>`<td>${tot(k)}</td>`).join('')}</tr></tfoot></table></div></div>
   <div class="row" style="margin-top:14px"><button class="btn ghost" id="fedit">Korrigieren</button><button class="btn pri grow" id="fsave" style="--acc:var(--c3);--on:var(--on3)">Wertung speichern</button></div>
-  <button class="btn ghost full" id="fnew" style="margin-top:10px">Neue Partie, gleiche Spieler</button>`;
+  <div class="row" style="margin-top:10px"><button class="btn ghost grow" id="fnew">Neue Partie, gleiche Spieler</button><button class="btn ghost" id="fsetup">Spieler ändern</button></div>`;
+  $('fsetup').onclick=()=>{a.phase='setup';a.counted=null;saveDraft();renderF7()};
   $('fedit').onclick=()=>{a.phase='play';a.r=a.rounds.length-1;a.pi=0;a.buf='';saveDraft();renderF7()};
-  $('fnew').onclick=()=>{a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';saveDraft();renderF7()};
+  $('fnew').onclick=()=>{f7reset(a);saveDraft();renderF7()};
   $('fsave').onclick=()=>{const rec={id:Date.now(),ts:Date.now(),game:'flip7',mode:'runden',rounds:a.rounds.length,target:f7target(a),
       players:a.players.map((p,k)=>{const v={};a.rounds.forEach((rd,x)=>{v['r'+(x+1)]=nz(rd[k],0)});return {name:p,v,total:tot(k)}})};
-    if(!addResult(rec))return;a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';saveDraft();renderF7();toast('Wertung gespeichert')};
+    if(!addResult(rec))return;f7reset(a);saveDraft();renderF7();toast('Wertung gespeichert')};
 }
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveDraft();renderMode()};
 
@@ -752,7 +771,7 @@ function fixGap(){try{const st=matchMedia('(display-mode: standalone)').matches|
   const g=Math.max(0,Math.round(screen.height-window.innerHeight));const r=document.documentElement.style;
   r.setProperty('--gap',(g>0&&g<80?g:0)+'px');fit()}catch(e){}}
 addEventListener('resize',fixGap);
-const APP_VERSION='0.16';
+const APP_VERSION='0.17';
 function showErr(e){try{console.error(e);const d=document.createElement('div');d.className='errbox';d.textContent='Fehler: '+(e&&e.message||e);document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}catch(x){}}
 window.addEventListener('error',ev=>showErr(ev.error||ev.message));
 function start(){setTimeout(fixGap,50);$('ver').textContent='Version '+APP_VERSION+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' · installierte App':'');

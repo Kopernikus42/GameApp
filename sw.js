@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei jeder neuen Version der App die Nummer hier erhöhen.
-const CACHE = 'spieltisch-v14';
+const CACHE = 'spieltisch-v15';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Holt eine Datei frisch vom Server: der Zeitstempel umgeht den Zwischenspeicher

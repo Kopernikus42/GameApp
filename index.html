@@ -42,6 +42,15 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env
 .gname .arr{display:block;width:100%;height:11px;margin:2px 0;fill:none;stroke:var(--c1);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}.gname .arr .hd{fill:var(--c1);stroke:none}
 .gname .sa{font-style:normal;font-size:.6em;position:relative;top:-.5em;margin:0 .02em;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.12em}
 .gname span{display:block;padding:2px 0;line-height:1.05;text-transform:uppercase;font-weight:900;letter-spacing:-.02em;font-size:26px}
+.gname.noarr .arr{display:none}
+.gname.noarr span{padding:6px 0}
+.f7 .h{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.f7 .h::-webkit-scrollbar{display:none}
+.f7 .h span{cursor:pointer}
+.f7 .h span.now{outline:2px solid var(--c2);outline-offset:-1px}
+.f7 .h span.empty b{color:var(--mut)}
+.f7 .pl{cursor:pointer}
+.f7 .pl .t b{color:var(--ink)}
 .gname{display:table;margin:0 auto;text-align:center;font-size:22px;padding:5px 22px;border:2px solid var(--line);border-radius:14px;background:var(--surf)}
 main{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
 section.view{display:none}
@@ -293,16 +302,70 @@ const GAMES={
       seen:n===8?'sieht nur sich + Heiligtümer':`sieht Karten ${n}–8 + Heiligtümer`,
       hint:n===8?'Sichtbar sind nur diese Karte und die Heiligtümer.':`Sichtbar sind die Karten ${n} bis 8 und die Heiligtümer.`}))
       .concat([{key:'hs',label:'Heiligtümer',short:'H',sub:'',seen:'alle Karten offen',hint:'Jetzt liegen alle 8 Karten offen.'}]),
-    tiebreak:'Summe der Kartennummern (niedriger gewinnt)'
+    tiebreak:'Summe der Kartennummern (niedriger gewinnt)',
+    rules:()=>[
+    {id:'r-ziel',t:'Worum geht’s',c:'--c1',h:`<p>Ihr reist durch eine fremde Landschaft und legt dabei in 8 Runden je eine Regionskarte vor euch aus. Am Ende wird die Reise <b>rückwärts</b> gewertet: Die zuletzt gelegte Karte zuerst. Wer den meisten Ruhm sammelt, gewinnt.</p>
+      <ul><li>2 bis 6 Personen, etwa 30 Minuten</li><li>68 Regionskarten mit den Nummern 1 bis 68, dazu 45 Heiligtümer</li></ul>`},
+    {id:'r-karte',t:'So liest du eine Karte',c:'--c2',h:`<ul>
+      <li><b>Nummer</b>: steht für die Reisedauer. Sie bestimmt, wer zuerst nachzieht, und ob du ein Heiligtum bekommst.</li>
+      <li><b>Farbe</b>: jede Region gehört zu einer von vier Farben (Rot, Gelb, Grün, Blau).</li>
+      <li><b>Tag oder Nacht</b>: manche Karten sind Nachtkarten, das zählt bei einigen Wertungen.</li>
+      <li><b>Hinweis</b> (Kartensymbol): jeder Hinweis lässt dich später mehr Heiligtümer ziehen.</li>
+      <li><b>Rohstoffe</b>: Stein, Chimäre und Distel. Sie werden für Bedingungen gebraucht.</li>
+      <li><b>Ruhm</b> unten rechts, oft mit einer Bedingung darüber.</li></ul>`},
+    {id:'r-aufbau',t:'Aufbau',c:'--c3',h:`<ol><li>Jede Person bekommt 3 Regionskarten auf die Hand.</li><li>Legt so viele Regionskarten offen in die Mitte, wie Personen mitspielen, plus eine.</li><li>Die Heiligtümer kommen gemischt als verdeckter Stapel daneben.</li></ol>
+      <p class="note">Variante für Geübte: 5 Karten ziehen, 3 davon behalten, die anderen zurück in den Stapel mischen.</p>`},
+    {id:'r-runde',t:'Ablauf einer Runde',c:'--c4',h:`<div class="flow">
+      <div><b class="n">1</b><p><b>Karte legen.</b> Alle wählen gleichzeitig eine Handkarte und legen sie rechts an ihre Reihe an. Dann wird aufgedeckt.</p></div>
+      <div><b class="n">2</b><p><b>Heiligtum finden.</b> Ist deine neue Karte höher als deine vorherige, ziehst du 1 Heiligtum plus 1 für jeden Hinweis in deiner Auslage. Eines behältst du offen, den Rest legst du unter den Stapel. In Runde 1 gibt es keins.</p></div>
+      <div><b class="n">3</b><p><b>Nachziehen.</b> Wer die niedrigste Nummer gelegt hat, nimmt zuerst eine Karte aus der Mitte, dann die nächste usw. Die übrige Karte wird abgelegt, und die Mitte wird neu aufgefüllt.</p></div></div>`},
+    {id:'r-wertung',t:'Wertung am Spielende',c:'--c1',h:`<p>Nach 8 Runden dreht jede Person ihre 8 Regionskarten <b>verdeckt</b> um. Heiligtümer bleiben offen.</p>
+      <div class="rev">${[1,2,3,4,5,6,7,8].map(n=>`<span class="${n>=6?'up':''}">${n}</span>`).join('')}</div>
+      <p class="note" style="margin-top:0">Beispiel: Karte 6 wird gerade gewertet, sie „sieht“ nur die Karten 6 bis 8 und die Heiligtümer.</p>
+      <ol><li>Deckt Karte 8 auf und wertet sie, dann Karte 7 usw. bis Karte 1.</li>
+      <li>Eine Karte zählt nur, was <b>gerade offen</b> liegt: sich selbst, die schon aufgedeckten Karten rechts von ihr und alle Heiligtümer.</li>
+      <li>Hat die Karte eine Bedingung (z. B. bestimmte Rohstoffe) und ist sie nicht erfüllt, bringt sie 0 Punkte.</li>
+      <li>Zum Schluss werden die Heiligtümer gewertet, jetzt ist alles offen.</li></ol>`},
+    {id:'r-arten',t:'Typische Wertungen',c:'--c2',h:`<ul><li>Feste Punkte</li><li>Punkte je Karte einer Farbe</li><li>Punkte je Rohstoff</li><li>Punkte je Nachtkarte oder je Hinweis</li><li>Punkte je vollständigem Satz aus allen vier Farben</li></ul>`},
+    {id:'r-sieg',t:'Sieg und Gleichstand',c:'--c3',h:`<p>Die höchste Gesamtsumme gewinnt. Bei Gleichstand gewinnt, wer die <b>niedrigere Summe der Kartennummern</b> in der eigenen Auslage hat.</p>`},
+    {id:'r-tipps',t:'Tipps',c:'--c4',h:`<ul><li>Früh gelegte Karten werden zuletzt gewertet und sehen dann fast alles. Karten mit schweren Bedingungen gehören eher an den Anfang.</li><li>Steigende Nummern bringen Heiligtümer, niedrige Nummern sichern dir die erste Wahl beim Nachziehen.</li></ul>`}
+  ]
+  },
+  flip7:{
+    icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4gPGRlZnM+IDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQjNGOEYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDFDNDciLz48L2xpbmVhckdyYWRpZW50PiA8cGF0dGVybiBpZD0iaHQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuNyIgZmlsbD0iIzNFNTZCOCIvPjwvcGF0dGVybj4gPC9kZWZzPiA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSJ1cmwoI2JnKSIvPiA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSJ1cmwoI2h0KSIvPiA8ZyBmaWxsPSIjNEU2OEQwIiBvcGFjaXR5PSIuNTUiPjxwYXRoIGQ9Ik02MCw2NCBMMCwxMCBMMCw0MFogTTYwLDY0IEwxMjAsMTAgTDEyMCw0MFogTTYwLDY0IEwxMCwxMjAgTDQwLDEyMFogTTYwLDY0IEwxMTAsMTIwIEw4MCwxMjBaIE02MCw2NCBMMjAsMCBMNDUsMFogTTYwLDY0IEwxMDAsMCBMNzUsMFoiLz48L2c+IDxnIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gPHJlY3QgeD0iMjIiIHk9IjMwIiB3aWR0aD0iNDAiIGhlaWdodD0iNTgiIHJ4PSI3IiBmaWxsPSIjNDNFOENDIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggNDIgNTkpIi8+IDxyZWN0IHg9IjU4IiB5PSIzMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjU4IiByeD0iNyIgZmlsbD0iI0Y1QzU0MiIgdHJhbnNmb3JtPSJyb3RhdGUoMTggNzggNTkpIi8+IDxyZWN0IHg9IjM5IiB5PSIyNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjYyIiByeD0iNyIgZmlsbD0iI0ZGRjZFNCIvPiA8L2c+IDxwYXRoIGQ9Ik00NCwzMCBINTYiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8cGF0aCBkPSJNNDgsNDAgSDcyIEw1OCw3NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQxMjFDIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHBhdGggZD0iTTQ4LDQwIEg3MiBMNTgsNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0VGM0E0NiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHBhdGggZD0iTTUxLDQwIEg2MiIgc3Ryb2tlPSIjRkY4QTkyIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8ZyBmaWxsPSIjRkZGNkM4IiBzdHJva2U9IiMxNDEyMUMiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTcsMjQpIHNjYWxlKDEuMykiIGQ9Ik0wLC01IEwxLjMsLTEuMyBMNSwwIEwxLjMsMS4zIEwwLDUgTC0xLjMsMS4zIEwtNSwwIEwtMS4zLC0xLjNaIi8+IDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyLDk2KSBzY2FsZSgxKSIgZD0iTTAsLTUgTDEuMywtMS4zIEw1LDAgTDEuMywxLjMgTDAsNSBMLTEuMywxLjMgTC01LDAgTC0xLjMsLTEuM1oiLz4gPC9nPiA8L3N2Zz4g',
+    name:'Flip 7',title:'FLIP 7',noArrows:true,meta:'ab 3 Spieler · ca. 20 Min.',minP:2,maxP:12,kind:'rounds',target:200,
+    rules:()=>[
+    {id:'r-ziel',t:'Worum geht’s',c:'--c1',h:`<p>Ein Kartenspiel mit Nervenkitzel: In jeder Runde deckst du Karte für Karte auf und sammelst Punkte. Ziehst du aber eine <b>Zahl doppelt</b>, ist alles weg. Wer nach einer Runde als Erstes <b>200 Punkte</b> oder mehr hat, gewinnt.</p>
+      <ul><li>ab 3 Personen, etwa 20 Minuten</li><li>94 Karten: Zahlen, Bonuskarten und Aktionskarten</li></ul>`},
+    {id:'r-karten',t:'Die Karten',c:'--c2',h:`<ul>
+      <li><b>Zahlenkarten 0 bis 12</b>: Jede Zahl gibt es so oft, wie sie zählt (zwölf 12er, elf 11er … eine 1), dazu eine 0. Hohe Zahlen bringen viel, kommen aber oft doppelt.</li>
+      <li><b>Bonuskarten</b>: +2, +4, +6, +8, +10 und ×2. Sie können dich nie rauswerfen.</li>
+      <li><b>Aktionskarten</b>: Einfrieren, Drei ziehen und Zweite Chance.</li></ul>`},
+    {id:'r-runde',t:'Ablauf einer Runde',c:'--c3',h:`<div class="flow">
+      <div><b class="n">1</b><p><b>Austeilen.</b> Der Geber gibt reihum jeder Person eine Karte offen. Aktionskarten werden sofort ausgeführt.</p></div>
+      <div><b class="n">2</b><p><b>Ziehen oder aufhören.</b> Reihum entscheidest du: noch eine Karte nehmen oder stehen bleiben und deine Punkte sichern. Wer steht, ist für diese Runde raus.</p></div>
+      <div><b class="n">3</b><p><b>Doppelt = raus.</b> Bekommst du eine Zahl, die schon vor dir liegt, bist du raus und bekommst 0 Punkte für die Runde.</p></div>
+      <div><b class="n">4</b><p><b>Rundenende.</b> Die Runde endet, wenn alle stehen oder raus sind, oder sobald jemand 7 verschiedene Zahlen hat. Dann wird der Geber nach links weitergegeben.</p></div></div>`},
+    {id:'r-aktion',t:'Aktionskarten',c:'--c4',h:`<ul>
+      <li><b>Einfrieren</b>: Die betroffene Person sichert sofort ihre Punkte und ist für die Runde raus.</li>
+      <li><b>Drei ziehen</b>: Die betroffene Person muss die nächsten drei Karten nehmen, außer sie fliegt vorher raus oder schafft 7 Zahlen.</li>
+      <li><b>Zweite Chance</b>: Behalten. Kommt eine doppelte Zahl, legst du beide ab und bleibst drin. Mehr als eine darfst du nicht haben.</li>
+      <li>Aktionskarten darfst du dir selbst oder einer anderen Person geben, die noch im Spiel ist.</li></ul>`},
+    {id:'r-wertung',t:'Punkte einer Runde',c:'--c1',h:`<ol><li>Zahlen zusammenzählen.</li><li>Mit ×2-Karte: diese Summe verdoppeln.</li><li>Bonuskarten +2 bis +10 dazuzählen.</li><li>Mit 7 verschiedenen Zahlen: <b>+15</b> obendrauf.</li></ol>
+      <p class="note">Wer rausgeflogen ist, bekommt 0. In der App trägst du nach jeder Runde einfach die Punkte jeder Person ein.</p>`},
+    {id:'r-sieg',t:'Spielende',c:'--c2',h:`<p>Erreicht nach einer Runde mindestens eine Person 200 Punkte, endet das Spiel. In der App kannst du vor der Partie ein anderes Punktelimit einstellen. Die höchste Summe gewinnt. Bei Gleichstand an der Spitze wird weitergespielt, bis eine Person allein vorne liegt.</p>`},
+    {id:'r-tipps',t:'Tipps',c:'--c3',h:`<ul><li>Mit vielen hohen Zahlen vor dir ist das Risiko groß, lieber stehen bleiben.</li><li>Einfrieren ist ideal gegen jemanden, der gerade kaum Punkte hat.</li><li>Drei ziehen kannst du gut einer Person geben, die schon viele Zahlen liegen hat.</li></ul>`}
+    ]
   }
 };
-const SOON=[{name:'Weiteres Spiel',meta:'folgt'}];
+const SOON=[];
 
 /* ---------- Zustand ---------- */
 let S={view:'spiel',game:store.get('game','faraway'),mode:'mein',
   mein:{name:'Spieler 1',v:{}},
   foto:{name:'Spieler 1',v:{},img:null},
-  alle:{phase:'setup',players:['Spieler 1','Spieler 2'],step:0,pi:0,v:{},buf:'',tb:{}}
+  alle:{phase:'setup',players:['Spieler 1','Spieler 2'],step:0,pi:0,v:{},buf:'',tb:{}},
+  f7:{phase:'setup',players:['Spieler 1','Spieler 2','Spieler 3'],rounds:[],r:0,pi:0,buf:''}
 };
 const draft=store.get('draft',null);
 if(draft&&draft.mein){S=Object.assign(S,draft,{view:S.view});for(const o of [S.mein,S.foto])if(o&&o.name==='Ich')o.name='Spieler 1';if(S.alle&&S.alle.players)S.alle.players=S.alle.players.map((p,i)=>p==='Kevin'?'Spieler '+(i+1):p)}
@@ -315,7 +378,7 @@ if(S.mode==='foto')S.mode='mein';
   if(!isObj(S.mein))S.mein={name:'Spieler 1',v:{}};
   if(!isObj(S.mein.v))S.mein.v={};
   if(typeof S.mein.name!=='string')S.mein.name='Spieler 1';
-  const a=S.alle,n=GAMES[S.game].steps.length;
+  const a=S.alle,n=GAMES.faraway.steps.length;
   const okA=isObj(a)&&Array.isArray(a.players)&&a.players.length>0&&['setup','play','done'].indexOf(a.phase)>=0;
   if(!okA)S.alle={phase:'setup',players:['Spieler 1','Spieler 2'],step:0,pi:0,v:{},buf:'',tb:{}};
   else{
@@ -323,13 +386,25 @@ if(S.mode==='foto')S.mode='mein';
     if(!isObj(a.v))a.v={};if(!isObj(a.tb))a.tb={};if(typeof a.buf!=='string')a.buf='';
     if(!(a.step>=0&&a.step<n))a.step=0;if(!(a.pi>=0&&a.pi<a.players.length))a.pi=0;
   }
+  const f=S.f7;
+  const okF=isObj(f)&&Array.isArray(f.players)&&f.players.length>0&&Array.isArray(f.rounds)&&['setup','play','done'].indexOf(f.phase)>=0;
+  if(!okF)S.f7={phase:'setup',players:['Spieler 1','Spieler 2','Spieler 3'],rounds:[],r:0,pi:0,buf:''};
+  else{
+    f.players=f.players.map((p,i)=>typeof p==='string'&&p.trim()?p:'Spieler '+(i+1));
+    f.rounds=f.rounds.map(rd=>f.players.map((_,k)=>Array.isArray(rd)&&typeof rd[k]==='number'?rd[k]:null));
+    if(typeof f.buf!=='string')f.buf='';
+    if(!(f.r>=0&&f.r<f.rounds.length))f.r=Math.max(0,f.rounds.length-1);
+    if(!(f.pi>=0&&f.pi<f.players.length))f.pi=0;
+    if(!(f.target>0))delete f.target;
+    if(f.phase!=='setup'&&!f.rounds.length)f.phase='setup';
+  }
 })();
 const hot=window.claude&&window.claude.hot;
-const saveDraft=()=>{const d={game:S.game,mode:S.mode,mein:S.mein,foto:Object.assign({},S.foto,{img:null}),alle:S.alle};store.set('draft',d)};
+const saveDraft=()=>{const d={game:S.game,mode:S.mode,mein:S.mein,foto:Object.assign({},S.foto,{img:null}),alle:S.alle,f7:S.f7};store.set('draft',d)};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 
 const G=()=>GAMES[S.game];
-const sum=(v)=>G().steps.reduce((a,s)=>a+(+v[s.key]||0),0);
+const sum=(v)=>GAMES.faraway.steps.reduce((a,s)=>a+(+v[s.key]||0),0);
 
 /* ---------- Layout / Farben ---------- */
 const BASES={dark:{bg:'#0E0F13',surf:'#181A21',surf2:'#232630',ink:'#F2F2F4',mut:'#9A9DAA',line:'#2E313C'},
@@ -396,11 +471,12 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 /* ---------- Spiel ---------- */
 function renderGames(){
   $('gname').innerHTML=G().title||esc(G().name);
+  $('gname').parentNode.classList.toggle('noarr',!!G().noArrows);
   $('games').innerHTML=Object.entries(GAMES).map(([id,x])=>`<button class="game" data-g="${id}" aria-pressed="${id===S.game}">
     ${x.icon?`<span class="ico pic"><img src="${x.icon}" alt=""></span>`:'<span class="ico"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i></span>'}
     <span><h3>${esc(x.name)}</h3><span class="mut small">${esc(x.meta)}</span></span>${id===S.game?'<span class="check">✓</span>':''}</button>`).join('')+
     SOON.map(x=>`<div class="game soon"><span class="ico"></span><span><h3>${esc(x.name)}</h3><span class="mut small">${esc(x.meta)}</span></span></div>`).join('');
-  $('games').querySelectorAll('.game[data-g]').forEach(b=>b.onclick=()=>{S.game=b.dataset.g;store.set('game',S.game);renderGames();toast(G().name+' ausgewählt')});
+  $('games').querySelectorAll('.game[data-g]').forEach(b=>b.onclick=()=>{S.game=b.dataset.g;store.set('game',S.game);saveDraft();[renderGames,renderMode,renderRules].forEach(f=>{try{f()}catch(e){showErr(e)}});toast(G().name+' ausgewählt')});
 }
 
 /* ---------- Auswertung ---------- */
@@ -528,9 +604,98 @@ function renderAlle(){
 }
 
 function renderMode(){
+  $('modes').style.display=G().kind==='rounds'?'none':'';
+  if(G().kind==='rounds'){renderF7();return}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   if(S.mode==='mein')renderMein(S.mein,false);
   else renderAlle();
+}
+
+/* ---------- Flip 7: Rundenwertung ---------- */
+const f7target=a=>a.target>0?a.target:GAMES.flip7.target;
+const f7tot=(a,k)=>a.rounds.reduce((t,rd)=>t+(+rd[k]||0),0);
+function f7next(a){for(let r=0;r<a.rounds.length;r++)for(let k=0;k<a.players.length;k++)if(a.rounds[r][k]==null)return {r,k};return null}
+function renderF7(){
+  const a=S.f7,g=G(),n=a.players.length;
+  if(a.phase==='setup'){
+    $('modeBody').innerHTML=`<div class="card stack">
+      <div><h3>Spieler und Reihenfolge</h3><p class="mut small" style="margin-top:4px">Nach jeder Runde tragt ihr in dieser Reihenfolge eure Punkte ein.</p></div>
+      <div class="stack">${a.players.map((p,i)=>`<div class="row"><span class="badge" style="background:var(${PCOL(i)});color:var(${PCOL(i).replace('c','on')})">${i+1}</span><input type="text" class="grow" id="fn${i}" value="${esc(p)}" maxlength="20" aria-label="Name Spieler ${i+1}">
+        <button class="btn ghost" data-up="${i}" aria-label="nach oben" style="padding:0;width:44px" ${i?'':'disabled'}>↑</button>
+        <button class="btn ghost" data-rm="${i}" aria-label="entfernen" style="padding:0;width:44px" ${n>g.minP?'':'disabled'}>✕</button></div>`).join('')}</div>
+      <div class="row"><label for="ftarget" class="grow"><b>Punktelimit</b><br><span class="mut small">Ab diesem Stand endet das Spiel nach der Runde</span></label><input type="number" inputmode="numeric" id="ftarget" value="${f7target(a)}" min="1" max="9999" style="width:110px" aria-label="Punktelimit"></div>
+      <button class="btn ghost full" id="faddp" ${n<g.maxP?'':'disabled'}>+ Spieler hinzufügen</button>
+      <button class="btn pri full" id="fstart" style="--acc:var(--c2);--on:var(--on2)">Partie starten</button></div>`;
+    a.players.forEach((p,i)=>$('fn'+i).oninput=e=>{a.players[i]=e.target.value;saveDraft()});
+    $('modeBody').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.players.splice(+b.dataset.rm,1);renderF7();saveDraft()});
+    $('modeBody').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[a.players[i-1],a.players[i]]=[a.players[i],a.players[i-1]];renderF7();saveDraft()});
+    $('ftarget').onchange=e=>{const v=parseInt(e.target.value,10);a.target=v>0?Math.min(v,9999):g.target;e.target.value=a.target;saveDraft()};
+    $('faddp').onclick=()=>{a.players.push('Spieler '+(a.players.length+1));renderF7();saveDraft()};
+    $('fstart').onclick=()=>{a.players=a.players.map((p,i)=>p.trim()||'Spieler '+(i+1));a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';renderF7();saveDraft()};
+    return;
+  }
+  const tot=k=>f7tot(a,k);
+  if(a.phase==='play'){
+    const r=a.r,i=a.pi,cur=a.rounds[r][i],shown=a.buf!==''?a.buf:(cur!=null?cur:'');
+    const lead=Math.max(...a.players.map((p,k)=>tot(k))),need=f7target(a)-tot(i);
+    const last=!f7next(Object.assign({},a,{rounds:a.rounds.map((rd,x)=>rd.map((v,k)=>x===r&&k===i?0:v))}));
+    $('modeBody').innerHTML=`<div class="stepcard f7">
+      <div class="stephead"><div><p class="mut small">Runde ${r+1} · Geber: ${esc(a.players[r%n])}</p><h2>Punkte eintragen</h2><p class="mut small" style="margin-top:4px">Ziel ${f7target(a)} Punkte · rausgeflogen = 0</p></div>
+      <button class="btn ghost" id="fback" style="min-height:40px;padding:0 12px;font-size:14px">Zurück</button></div>
+      <div class="who" style="--pc:var(${PCOL(i)});--pon:var(${PCOL(i).replace('c','on')})"><div class="lbl">${esc(a.players[i])} · Runde ${r+1}</div>
+        <div class="val"><b>${shown===''?'–':esc(shown)}</b><span class="small">${need>0?'noch '+need+' bis '+f7target(a):'Ziel erreicht'}</span></div></div>
+      <div class="pad" id="fpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}">${d}</button>`).join('')}<button data-n="del" aria-label="Löschen">⌫</button><button data-n="0">0</button><button class="ok" data-n="ok">${last?'Runde fertig':'Weiter'}</button></div>
+      <div class="plist" id="fplist">${a.players.map((p,k)=>`<div class="pl ${k===i?'cur':''}" data-pi="${k}" role="button" tabindex="0"><span class="dot" style="background:var(${PCOL(k)})"></span><span class="n">${esc(p)}</span>
+        <span class="h" aria-label="Punkte je Runde">${a.rounds.map((rd,x)=>{const hv=x===r&&k===i&&a.buf!==''?a.buf:rd[k];return `<span data-r="${x}" data-k="${k}" class="${x===r&&k===i?'now':''} ${hv==null?'empty':''}" title="Runde ${x+1}"><small>${x+1}</small><b>${hv!=null?hv:'·'}</b></span>`}).join('')}</span>
+        <span class="t">Σ <b>${tot(k)}</b>${tot(k)===lead&&lead>0?' ★':''}</span></div>`).join('')}</div>
+      <button class="btn ghost full" id="fend" style="margin-top:10px">Partie jetzt beenden</button>
+    </div>`;
+    $('fplist').querySelectorAll('.h').forEach(h=>{h.scrollLeft=h.scrollWidth});
+    const setVal=x=>{a.rounds[a.r][a.pi]=+x};
+    const commit=()=>{
+      if(a.buf!=='')setVal(a.buf);else if(cur==null)setVal(0);
+      a.buf='';
+      const nx=f7next(a);
+      if(nx){a.r=nx.r;a.pi=nx.k}
+      else{
+        const ts=a.players.map((p,k)=>tot(k)),mx=Math.max(...ts);
+        if(mx>=f7target(a)&&ts.filter(t=>t===mx).length===1){a.phase='done'}
+        else{a.rounds.push(a.players.map(()=>null));a.r=a.rounds.length-1;a.pi=0;if(mx>=f7target(a))toast('Gleichstand an der Spitze, es geht weiter')}
+      }
+      saveDraft();renderF7();
+    };
+    $('fpad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.n;
+      if(d==='del'){if(a.buf!=='')a.buf=a.buf.slice(0,-1);else if(cur!=null){a.buf=String(cur).slice(0,-1);a.rounds[r][i]=null}renderF7();return}
+      if(d==='ok'){commit();return}
+      const nb=(a.buf+d).replace(/^0+(?=\d)/,'');if(nb.length>3)return;a.buf=nb;renderF7()};
+    $('fplist').onclick=e=>{const c=e.target.closest('[data-r]'),row=e.target.closest('[data-pi]');if(!row)return;
+      if(a.buf!=='')setVal(a.buf);a.buf='';
+      if(c){a.r=+c.dataset.r;a.pi=+c.dataset.k}else{a.r=a.rounds.length-1;a.pi=+row.dataset.pi}
+      saveDraft();renderF7()};
+    $('fback').onclick=()=>{a.buf='';
+      if(a.pi>0)a.pi--;
+      else if(a.r>0){if(a.r===a.rounds.length-1&&a.rounds[a.r].every(v=>v==null))a.rounds.pop();a.r--;a.pi=n-1}
+      else if(a.rounds[0].every(v=>v==null)){a.phase='setup'}
+      renderF7();saveDraft()};
+    $('fend').onclick=()=>{if(a.buf!=='')setVal(a.buf);a.buf='';
+      if(a.rounds.length>1&&a.rounds[a.rounds.length-1].every(v=>v==null))a.rounds.pop();
+      a.rounds=a.rounds.map(rd=>rd.map(v=>v==null?0:v));a.phase='done';saveDraft();renderF7()};
+    return;
+  }
+  // Ergebnis
+  const res=a.players.map((p,k)=>({k,name:p,total:tot(k)})).sort((x,y)=>y.total-x.total);
+  $('modeBody').innerHTML=`<h2 style="margin-bottom:4px">Ergebnis nach ${a.rounds.length} ${a.rounds.length===1?'Runde':'Runden'}</h2><p class="mut small" style="margin-bottom:12px">Punktelimit ${f7target(a)}</p>
+  <div class="podium">${res.map((r,x)=>`<div class="rank ${x===0?'first':''}"><span class="pos">${x+1}.</span><span><b>${esc(r.name)}</b></span><span class="sc">${r.total}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:14px;padding:10px"><div class="scroll"><table><thead><tr><th>Runde</th>${a.players.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead>
+    <tbody>${a.rounds.map((rd,x)=>`<tr><td>${x+1}</td>${rd.map(v=>`<td>${nz(v,0)}</td>`).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><td>Gesamt</td>${a.players.map((p,k)=>`<td>${tot(k)}</td>`).join('')}</tr></tfoot></table></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="fedit">Korrigieren</button><button class="btn pri grow" id="fsave" style="--acc:var(--c3);--on:var(--on3)">Wertung speichern</button></div>
+  <button class="btn ghost full" id="fnew" style="margin-top:10px">Neue Partie, gleiche Spieler</button>`;
+  $('fedit').onclick=()=>{a.phase='play';a.r=a.rounds.length-1;a.pi=0;a.buf='';saveDraft();renderF7()};
+  $('fnew').onclick=()=>{a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';saveDraft();renderF7()};
+  $('fsave').onclick=()=>{const rec={id:Date.now(),ts:Date.now(),game:'flip7',mode:'runden',rounds:a.rounds.length,target:f7target(a),
+      players:a.players.map((p,k)=>{const v={};a.rounds.forEach((rd,x)=>{v['r'+(x+1)]=nz(rd[k],0)});return {name:p,v,total:tot(k)}})};
+    if(!addResult(rec))return;a.phase='play';a.rounds=[a.players.map(()=>null)];a.r=0;a.pi=0;a.buf='';saveDraft();renderF7();toast('Wertung gespeichert')};
 }
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveDraft();renderMode()};
 
@@ -538,16 +703,16 @@ $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.
 let results=store.get('results',[]);
 if(!Array.isArray(results))results=[];results=results.filter(r=>r&&typeof r==='object'&&Array.isArray(r.players));
 function addResult(r){results.unshift(r);if(!store.set('results',results)){results.shift();toast('Speicher voll. Bitte alte Wertungen mit Foto löschen.');return false}renderHist();return true}
-const MODE_N={mein:'Mein Blatt',alle:'Alle Spieler',foto:'Foto'};
+const MODE_N={mein:'Mein Blatt',alle:'Alle Spieler',foto:'Foto',runden:'Runden'};
 function renderHist(){
   if(!results.length){$('hist').innerHTML='<div class="empty">Noch keine Wertungen gespeichert.</div>';return}
   $('hist').innerHTML=results.map(r=>{
-    const g=GAMES[r.game]||G(),ps=r.players.slice().sort((x,y)=>y.total-x.total||(nz(x.tb,1e9)-nz(y.tb,1e9)));
-    return `<details class="h"><summary><span class="dot" style="background:var(${r.mode==='alle'?'--c2':r.mode==='foto'?'--c4':'--c1'})"></span>
+    const g=GAMES[r.game]||GAMES.faraway,ps=r.players.slice().sort((x,y)=>y.total-x.total||(nz(x.tb,1e9)-nz(y.tb,1e9)));
+    return `<details class="h"><summary><span class="dot" style="background:var(${r.mode==='alle'?'--c2':r.mode==='foto'?'--c4':r.mode==='runden'?'--c3':'--c1'})"></span>
       <span class="grow" style="flex:1"><b>${esc(ps[0].name)} ${ps[0].total}</b>${ps.length>1?` <span class="mut small">vor ${ps.slice(1).map(p=>esc(p.name)+' '+p.total).join(', ')}</span>`:''}<br><span class="mut small">${esc(g.name)} · ${MODE_N[r.mode]||''} · ${fmtDate(r.ts)}</span></span></summary>
       <div class="body">${r.img?`<img src="${r.img}" alt="Foto zur Wertung">`:''}
-        <div class="scroll"><table><thead><tr><th>Karte</th>${r.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead>
-        <tbody>${g.steps.map(s=>`<tr><td>${s.label}</td>${r.players.map(p=>`<td>${p.v[s.key]||0}</td>`).join('')}</tr>`).join('')}</tbody>
+        <div class="scroll"><table><thead><tr><th>${g.kind==='rounds'?'Runde':'Karte'}</th>${r.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead>
+        <tbody>${(g.kind==='rounds'?Array.from({length:r.rounds||0},(_,x)=>({key:'r'+(x+1),label:String(x+1)})):g.steps).map(s=>`<tr><td>${s.label}</td>${r.players.map(p=>`<td>${(p.v||{})[s.key]||0}</td>`).join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><td>Gesamt</td>${r.players.map(p=>`<td>${p.total}</td>`).join('')}</tr></tfoot></table></div>
         <button class="btn ghost full" data-del="${r.id}" style="margin-top:10px">Löschen</button></div></details>`}).join('');
   $('hist').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -574,33 +739,7 @@ $('impBtn').onclick=()=>modal(`<h3>Wertungen importieren</h3><p class="mut small
 
 /* ---------- Regeln (Zusammenfassung in eigenen Worten) ---------- */
 function renderRules(){
-  const secs=[
-    {id:'r-ziel',t:'Worum geht’s',c:'--c1',h:`<p>Ihr reist durch eine fremde Landschaft und legt dabei in 8 Runden je eine Regionskarte vor euch aus. Am Ende wird die Reise <b>rückwärts</b> gewertet: Die zuletzt gelegte Karte zuerst. Wer den meisten Ruhm sammelt, gewinnt.</p>
-      <ul><li>2 bis 6 Personen, etwa 30 Minuten</li><li>68 Regionskarten mit den Nummern 1 bis 68, dazu 45 Heiligtümer</li></ul>`},
-    {id:'r-karte',t:'So liest du eine Karte',c:'--c2',h:`<ul>
-      <li><b>Nummer</b>: steht für die Reisedauer. Sie bestimmt, wer zuerst nachzieht, und ob du ein Heiligtum bekommst.</li>
-      <li><b>Farbe</b>: jede Region gehört zu einer von vier Farben (Rot, Gelb, Grün, Blau).</li>
-      <li><b>Tag oder Nacht</b>: manche Karten sind Nachtkarten, das zählt bei einigen Wertungen.</li>
-      <li><b>Hinweis</b> (Kartensymbol): jeder Hinweis lässt dich später mehr Heiligtümer ziehen.</li>
-      <li><b>Rohstoffe</b>: Stein, Chimäre und Distel. Sie werden für Bedingungen gebraucht.</li>
-      <li><b>Ruhm</b> unten rechts, oft mit einer Bedingung darüber.</li></ul>`},
-    {id:'r-aufbau',t:'Aufbau',c:'--c3',h:`<ol><li>Jede Person bekommt 3 Regionskarten auf die Hand.</li><li>Legt so viele Regionskarten offen in die Mitte, wie Personen mitspielen, plus eine.</li><li>Die Heiligtümer kommen gemischt als verdeckter Stapel daneben.</li></ol>
-      <p class="note">Variante für Geübte: 5 Karten ziehen, 3 davon behalten, die anderen zurück in den Stapel mischen.</p>`},
-    {id:'r-runde',t:'Ablauf einer Runde',c:'--c4',h:`<div class="flow">
-      <div><b class="n">1</b><p><b>Karte legen.</b> Alle wählen gleichzeitig eine Handkarte und legen sie rechts an ihre Reihe an. Dann wird aufgedeckt.</p></div>
-      <div><b class="n">2</b><p><b>Heiligtum finden.</b> Ist deine neue Karte höher als deine vorherige, ziehst du 1 Heiligtum plus 1 für jeden Hinweis in deiner Auslage. Eines behältst du offen, den Rest legst du unter den Stapel. In Runde 1 gibt es keins.</p></div>
-      <div><b class="n">3</b><p><b>Nachziehen.</b> Wer die niedrigste Nummer gelegt hat, nimmt zuerst eine Karte aus der Mitte, dann die nächste usw. Die übrige Karte wird abgelegt, und die Mitte wird neu aufgefüllt.</p></div></div>`},
-    {id:'r-wertung',t:'Wertung am Spielende',c:'--c1',h:`<p>Nach 8 Runden dreht jede Person ihre 8 Regionskarten <b>verdeckt</b> um. Heiligtümer bleiben offen.</p>
-      <div class="rev">${[1,2,3,4,5,6,7,8].map(n=>`<span class="${n>=6?'up':''}">${n}</span>`).join('')}</div>
-      <p class="note" style="margin-top:0">Beispiel: Karte 6 wird gerade gewertet, sie „sieht“ nur die Karten 6 bis 8 und die Heiligtümer.</p>
-      <ol><li>Deckt Karte 8 auf und wertet sie, dann Karte 7 usw. bis Karte 1.</li>
-      <li>Eine Karte zählt nur, was <b>gerade offen</b> liegt: sich selbst, die schon aufgedeckten Karten rechts von ihr und alle Heiligtümer.</li>
-      <li>Hat die Karte eine Bedingung (z. B. bestimmte Rohstoffe) und ist sie nicht erfüllt, bringt sie 0 Punkte.</li>
-      <li>Zum Schluss werden die Heiligtümer gewertet, jetzt ist alles offen.</li></ol>`},
-    {id:'r-arten',t:'Typische Wertungen',c:'--c2',h:`<ul><li>Feste Punkte</li><li>Punkte je Karte einer Farbe</li><li>Punkte je Rohstoff</li><li>Punkte je Nachtkarte oder je Hinweis</li><li>Punkte je vollständigem Satz aus allen vier Farben</li></ul>`},
-    {id:'r-sieg',t:'Sieg und Gleichstand',c:'--c3',h:`<p>Die höchste Gesamtsumme gewinnt. Bei Gleichstand gewinnt, wer die <b>niedrigere Summe der Kartennummern</b> in der eigenen Auslage hat.</p>`},
-    {id:'r-tipps',t:'Tipps',c:'--c4',h:`<ul><li>Früh gelegte Karten werden zuletzt gewertet und sehen dann fast alles. Karten mit schweren Bedingungen gehören eher an den Anfang.</li><li>Steigende Nummern bringen Heiligtümer, niedrige Nummern sichern dir die erste Wahl beim Nachziehen.</li></ul>`}
-  ];
+  const secs=G().rules();
   $('rules').innerHTML=`<p class="mut small" style="margin-bottom:12px">Zusammenfassung für ${esc(G().name)} in eigenen Worten. Im Zweifel gilt die Spielanleitung.</p>
     <nav class="rnav">${secs.map(s=>`<a href="#${s.id}" data-j="${s.id}">${s.t}</a>`).join('')}</nav>`+
     secs.map(s=>`<div class="rsec" id="${s.id}" style="--sc:var(${s.c});--son:var(${s.c.replace('c','on')})"><h2>${s.t}</h2>${s.h}</div>`).join('');
@@ -612,7 +751,7 @@ function fixGap(){try{const st=matchMedia('(display-mode: standalone)').matches|
   const g=Math.max(0,Math.round(screen.height-window.innerHeight));const r=document.documentElement.style;
   r.setProperty('--gap',(g>0&&g<80?g:0)+'px');fit()}catch(e){}}
 addEventListener('resize',fixGap);
-const APP_VERSION='0.13';
+const APP_VERSION='0.14';
 function showErr(e){try{console.error(e);const d=document.createElement('div');d.className='errbox';d.textContent='Fehler: '+(e&&e.message||e);document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}catch(x){}}
 window.addEventListener('error',ev=>showErr(ev.error||ev.message));
 function start(){setTimeout(fixGap,50);$('ver').textContent='Version '+APP_VERSION+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' · installierte App':'');

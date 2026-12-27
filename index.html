@@ -443,7 +443,7 @@ const GAMES={
       <li><b>Je</b> (for each): Der Bonus zählt für jede passende Karte oder jedes passende Schlagwort. Steht ein Schlagwort zweimal auf einer Karte, zählt es doppelt.</li>
       <li><b>Ausgeschaltet</b> (blanked): Die Karte bringt keine Punkte und wirkt auf nichts mehr, auch ihre Schlagwörter fallen weg. Schalten sich mehrere Karten aus, bestimmst du die Reihenfolge.</li>
       <li><b>Verwandeln</b> (transform): Ist die Bedingung erfüllt, musst du die Karte umdrehen. Dann gilt nur noch die andere Seite.</li></ul>`},
-    {id:'r-tags',t:'Kartenarten und Schlagwörter',c:'--c3',h:`<p>Kartennamen stehen in der App auf Englisch. Die deutschen Begriffe hier sind sinngemäß übersetzt und können in deiner Ausgabe anders heißen.</p>
+    {id:'r-tags',t:'Kartenarten und Schlagwörter',c:'--c3',h:`<p>Namen und Begriffe sind sinngemäß übersetzt und können auf deinen Karten etwas anders heißen. Die Suche findet auch die englischen Namen.</p>
       <ul><li><b>Arten:</b> Held (Hero), Verbündeter (Ally), Zustand (Condition), Ausrüstung (Equipment), Ort (Location), Manöver (Maneuver), Schurke (Villain)</li>
       <li><b>Schlagwörter:</b> Tech, Wissen (Intel), Stärke (Strength), Agilität (Agility), Flug (Flight), Fernkampf (Range), Wakanda, Asgard, Mutant, Gamma, Würdig (Worthy), Stadt (Urban), Boss</li></ul>`},
     {id:'r-sonder',t:'Besondere Karten',c:'--c4',h:`<ul>
@@ -473,28 +473,28 @@ const MR={};
   const unless=(f,u)=>({u,b:x=>f(x)?0:-20});
   const needs=(f,u)=>({u:u||'',off:x=>!f(x)});
   const city=x=>x.tt('loc','U'),boss=x=>x.tt('vil','B'),HA=['hero','ally'];
-  const add=(type,list)=>list.forEach(([id,name,de,p,t,text,rule])=>{MR[id]=Object.assign({id,type,name,de,p,t,text:text||'',u:''},rule)});
+  const add=(type,list)=>list.forEach(([id,name,de,p,t,text,rule])=>{MR[id]=Object.assign({id,type,name:de||name,en:name,p,t,text:text||'',u:''},rule)});
   add('hero',[
     ['angel','Angel','',6,'AFM'],
     ['beast','Beast','',6,'TAM'],
     ['panther','Black Panther','',4,'AW','+5 je anderes Wakanda',each(5,'W',1)],
     ['widow','Black Widow','',6,'IAA'],
-    ['banner','Bruce Banner','Hulk',1,'TY','Wird mit einem anderen Gamma zu Hulk (13)',{u:'Y',tr:{name:'Hulk',p:13,t:'SSSY',when:x=>x.n('Y',1)>0}}],
-    ['cap','Captain America','',4,'AO','+2 je anderer Held, +4 mit Vibranium Shield',{b:x=>2*x.ty('hero',1)+(x.has('shield')?4:0)}],
+    ['banner','Bruce Banner','',1,'TY','Wird mit einem anderen Gamma zu Hulk (13)',{u:'Y',tr:{name:'Hulk',p:13,t:'SSSY',when:x=>x.n('Y',1)>0}}],
+    ['cap','Captain America','',4,'AO','+2 je anderer Held, +4 mit Vibranium-Schild',{b:x=>2*x.ty('hero',1)+(x.has('shield')?4:0)}],
     ['colossus','Colossus','',6,'SSM'],
     ['cyclops','Cyclops','',4,'RM','+3 je anderer Mutant',each(3,'M',1)],
     ['falcon','Falcon','',6,'TFR'],
     ['hawkeye','Hawkeye','',5,'TRR'],
-    ['jean','Jean Grey','Phoenix',3,'IRM','Wird mit zwei anderen Mutant zu Phoenix (9)',{u:'M',tr:{name:'Phoenix',p:9,t:'IRRFM',when:x=>x.n('M',1)>1}}],
-    ['profx','Professor X','',3,'IM','Je +6 mit Cerebro und mit Xavier Mansion',{b:x=>(x.has('cerebro')?6:0)+(x.has('mansion')?6:0)}],
+    ['jean','Jean Grey','',3,'IRM','Wird mit zwei anderen Mutant zu Phoenix (9)',{u:'M',tr:{name:'Phoenix',p:9,t:'IRRFM',when:x=>x.n('M',1)>1}}],
+    ['profx','Professor X','',3,'IM','Je +6 mit Cerebro und mit Xaviers Villa',{b:x=>(x.has('cerebro')?6:0)+(x.has('mansion')?6:0)}],
     ['rogue','Rogue','',0,'M','Übernimmt Grundwert und ein Schlagwort eines anderen Helden'],
     ['shadowcat','Shadowcat','',4,'TM','+4 mit einem Ort',when(4,x=>x.ty('loc'))],
     ['shehulk','She-Hulk','',4,'SY','+5 je anderes Gamma',each(5,'Y',1)],
     ['shuri','Shuri','',2,'TW','Sie und ein anderer Held oder Verbündeter erhalten je Stärke, Fernkampf oder Agilität'],
     ['spidey','Spider-Man','',5,'SA','+5 und Flug mit einem Ort mit Stadt',when(5,city)],
     ['storm','Storm','',4,'FRM'],
-    ['thor','Thor Odinson','God of Thunder',4,'SGO','Wird mit Mjolnir oder zwei Verbündeten zu God of Thunder (12)',{tr:{name:'God of Thunder',p:12,t:'SFRGO',when:x=>x.has('mjolnir')||x.ty('ally')>1}}],
-    ['stark','Tony Stark','Iron Man',3,'TR','Wird mit zwei Wissen zu Iron Man (8)',{u:'I',tr:{name:'Iron Man',p:8,t:'TSFR',when:x=>x.n('I')>1}}],
+    ['thor','Thor Odinson','',4,'SGO','Wird mit Mjölnir oder zwei Verbündeten zu Gott des Donners (12)',{tr:{name:'Gott des Donners',p:12,t:'SFRGO',when:x=>x.has('mjolnir')||x.ty('ally')>1}}],
+    ['stark','Tony Stark','',3,'TR','Wird mit zwei Wissen zu Iron Man (8)',{u:'I',tr:{name:'Iron Man',p:8,t:'TSFR',when:x=>x.n('I')>1}}],
     ['valkyrie','Valkyrie','',7,'SFG'],
     ['vision','Vision','',3,'O','Erhält zwei verschiedene: Stärke, Flug, Tech oder Fernkampf'],
     ['wolverine','Wolverine','',4,'AM','+6 mit einem Schurken mit Boss',when(6,boss)]
@@ -502,9 +502,9 @@ const MR={};
   add('ally',[
     ['dora','Dora Milaje','',6,'IAW'],
     ['forge','Forge','',4,'TM','+4 je Ausrüstung',eachType(4,'equip')],
-    ['heimdall','Heimdall','',4,'IG','+6 mit Bifrost',when(6,x=>x.has('bifrost'))],
-    ['hulkops','Hulk Operations','',4,'TRY'],
-    ['jane','Jane Foster','',5,'TO','+8 mit Thor Odinson oder God of Thunder',when(8,x=>x.has('thor'))],
+    ['heimdall','Heimdall','',4,'IG','+6 mit Bifröst',when(6,x=>x.has('bifrost'))],
+    ['hulkops','Hulk Operations','Hulk-Einsatztruppe',4,'TRY'],
+    ['jane','Jane Foster','',5,'TO','+8 mit Thor Odinson oder Gott des Donners',when(8,x=>x.has('thor'))],
     ['lockheed','Lockheed','',5,'FR','+7 mit Shadowcat',when(7,x=>x.has('shadowcat'))],
     ['moira','Moira MacTaggert','',3,'TI','Ein Held mit Mutant zählt eines seiner Schlagwörter doppelt']
   ]);
@@ -518,13 +518,13 @@ const MR={};
   add('equip',[
     ['arc','Arc Reactor','Arc-Reaktor',0,'','+9 je Tech',each(9,'T')],
     ['cerebro','Cerebro','',8,'I','Wirkt nur während des Spiels'],
-    ['mjolnir','Mjolnir','Mjölnir',10,'FRG','Nur mit Worthy oder einem Helden oder Verbündeten mit Würdig',needs(x=>x.has('worthy')||x.tt(HA,'O'),'O')],
+    ['mjolnir','Mjolnir','Mjölnir',10,'FRG','Nur mit der Karte Würdig oder einem Helden oder Verbündeten mit dem Schlagwort Würdig',needs(x=>x.has('worthy')||x.tt(HA,'O'),'O')],
     ['spear','Spear of Bashenga','Speer von Bashenga',0,'W','+7 je andere Ausrüstung und je anderes Wakanda',{u:'W',b:x=>7*(x.ty('equip',1)+x.n('W',1))}],
     ['shield','Vibranium Shield','Vibranium-Schild',9,'SR','Nur mit einem Helden mit Agilität',needs(x=>x.tt('hero','A'),'A')],
     ['xjet','X-Jet','',7,'','Jeder Held und Verbündete ohne Flug erhält Flug, einer davon Fernkampf']
   ]);
   add('loc',[
-    ['bifrost','Bifrost','',0,'G','+11 mit einem zweiten Ort',when(11,x=>x.ty('loc',1))],
+    ['bifrost','Bifrost','Bifröst',0,'G','+11 mit einem zweiten Ort',when(11,x=>x.ty('loc',1))],
     ['birnin','Birnin Zana','',0,'TWU','+7 je anderes Wakanda',each(7,'W',1)],
     ['factory','Factory','Fabrik',0,'','+5 je Tech und je Agilität',each(5,'TA')],
     ['debris','Falling Debris','Fallende Trümmer',0,'U','+4 je Stärke und je Flug',each(4,'SF')],
@@ -634,7 +634,7 @@ function mrScore(ids,loki){
       if(iR>=0&&on(iR)&&ch.r&&on(ch.r[0]))picks.push(['Rogue','kopiert '+nm(ch.r[0])+(ch.r[1]&&tags[iR].includes(ch.r[1])?' mit '+tn(ch.r[1]):'')]);
       const tw=([i,k])=>on(i)&&tags[i].includes(k)?nm(i)+' '+tn(k):'';
       if(iMo>=0&&on(iMo)&&ch.m&&tw(ch.m))picks.push(['Moira MacTaggert','doppelt: '+tw(ch.m)]);
-      if(iXa>=0&&on(iXa)){const l=ch.h.map(tw).filter(Boolean);if(l.length)picks.push(['Xavier Mansion','doppelt: '+l.join(', ')])}
+      if(iXa>=0&&on(iXa)){const l=ch.h.map(tw).filter(Boolean);if(l.length)picks.push([MR.mansion.name,'doppelt: '+l.join(', ')])}
       best={total,sum,valid,rows:rows.map(r=>r.off==null?r:{id:r.id,name:MR[r.id].name,pts:0,off:D[r.off].id===r.id?'':D[r.off].name}),picks};
     }
   }
@@ -956,8 +956,8 @@ function mrPicker(box,o,taken,foot,bind){
   }else{
     const q=mrQ.trim().toLowerCase();
     const list=()=>{const s=mrQ.trim().toLowerCase();
-      const l=Object.values(MR).filter(c=>s?(c.name+' '+c.de+' '+(c.tr?c.tr.name:'')).toLowerCase().includes(s):c.type===mrType).sort((a,b)=>a.name.localeCompare(b.name));
-      return l.length?l.map(c=>{const mine=o.hand.indexOf(c.id)>=0,t=taken[c.id];return `<button class="mrcard" data-c="${c.id}" aria-pressed="${mine}" ${t?'disabled':''}><span class="pw" style="background:${MR_TYPES[c.type][2]}">${mrNum(c.p)}</span><span><b>${esc(c.name)}</b>${c.de?` <small class="mut">${esc(c.de)}</small>`:''}${c.t?`<span class="tg">${mrTags(c.t)}</span>`:''}${c.text?`<small class="tx">${c.text}</small>`:''}${t?`<small class="tx">liegt bei ${esc(t)}</small>`:''}</span><span class="ck">${mine?'✓':'+'}</span></button>`}).join(''):'<div class="empty">Keine Karte gefunden.</div>'};
+      const l=Object.values(MR).filter(c=>s?(c.name+' '+c.en+' '+(c.tr?c.tr.name:'')).toLowerCase().includes(s):c.type===mrType).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+      return l.length?l.map(c=>{const mine=o.hand.indexOf(c.id)>=0,t=taken[c.id];return `<button class="mrcard" data-c="${c.id}" aria-pressed="${mine}" ${t?'disabled':''}><span class="pw" style="background:${MR_TYPES[c.type][2]}">${mrNum(c.p)}</span><span><b>${esc(c.name)}</b>${c.tr?` <small class="mut">${esc(c.tr.name)}</small>`:''}${c.t?`<span class="tg">${mrTags(c.t)}</span>`:''}${c.text?`<small class="tx">${c.text}</small>`:''}${t?`<small class="tx">liegt bei ${esc(t)}</small>`:''}</span><span class="ck">${mine?'✓':'+'}</span></button>`}).join(''):'<div class="empty">Keine Karte gefunden.</div>'};
     box.innerHTML=`<div class="mr">${top}
       <input type="text" id="mrq" value="${esc(mrQ)}" placeholder="Karte suchen" aria-label="Karte suchen" autocomplete="off" autocorrect="off" spellcheck="false">
       <div class="mrtypes" ${q?'style="opacity:.45"':''}>${Object.entries(MR_TYPES).map(([k,v])=>`<button data-t="${k}" aria-pressed="${!q&&k===mrType}" style="--k:${v[2]}">${v[0]}</button>`).join('')}</div>

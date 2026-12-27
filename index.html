@@ -213,6 +213,40 @@ details.h img{width:100%;border-radius:10px;margin:8px 0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:16px}
 .modal.on{display:flex}
 .modal .card{width:100%;max-width:560px;margin-bottom:env(safe-area-inset-bottom)}
+/* MARVEL Remix */
+.mr{overflow-anchor:none}
+.mrtot .cnt{font-size:16px;line-height:1.2}
+.mrtray{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mrtray button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:11px;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--k);font-size:14px;max-width:100%}
+.mrtray span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrtray i{font-style:normal;color:var(--mut);font-size:12px}
+.mrloki{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:12px}
+.mrloki label{flex:1}.mrloki input{width:84px;flex:none;text-align:center;font-weight:800}
+.mrtypes{display:flex;gap:6px;overflow-x:auto;margin:10px -16px;padding:0 16px;scrollbar-width:none}
+.mrtypes::-webkit-scrollbar,.mrwho::-webkit-scrollbar{display:none}
+.mrtypes button{flex:none;min-height:42px;padding:0 13px;border-radius:12px;background:var(--surf);border:1px solid var(--line);font-size:14px;font-weight:650}
+.mrtypes button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+#mrlist{display:grid;gap:6px}
+.mrcard{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;gap:10px;align-items:center;text-align:left;width:100%;min-height:56px;padding:8px 10px;border-radius:14px;background:var(--surf);border:2px solid var(--line);line-height:1.3}
+.mrcard[aria-pressed=true]{border-color:var(--c3)}
+.mrcard:disabled{opacity:.45;cursor:default}
+.mrcard .pw{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.mrcard .tx{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.mrcard .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.mrcard .tg i{font-style:normal;font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surf2)}
+.mrcard .ck{font-size:20px;font-weight:800;text-align:center;color:var(--mut)}
+.mrcard[aria-pressed=true] .ck{color:var(--t3)}
+.mrrows{display:grid}
+.mrrows>div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.mrrows>div:last-child{border-bottom:0}
+.mrrows small{display:block;font-size:12px;color:var(--mut)}
+.mrrows .off>*{opacity:.6}.mrrows .off span b{text-decoration:line-through}
+.mrdot{width:10px;height:10px;border-radius:50%}
+.mrwho{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}
+.mrwho button{flex:1 0 auto;min-width:92px;max-width:160px;min-height:50px;padding:6px 12px;border-radius:13px;background:var(--surf);border:2px solid var(--line);line-height:1.2}
+.mrwho b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrwho small{font-size:12px;opacity:.85}
+.mrwho button[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--pon)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -234,7 +268,7 @@ details.h img{width:100%;border-radius:10px;margin:8px 0}
   <section class="view" id="v-auswertung">
     <div class="seg" id="modes" role="group" aria-label="Auswertungsmodus">
       <button data-m="mein" aria-pressed="true">Mein Blatt<small>ein Spieler</small></button>
-      <button data-m="alle" aria-pressed="false">Alle Spieler<small>reihum ansagen</small></button>
+      <button data-m="alle" aria-pressed="false">Alle Spieler<small id="modeSub">reihum ansagen</small></button>
     </div>
     <div id="modeBody" style="margin-top:10px"></div>
 
@@ -387,9 +421,244 @@ const GAMES={
       <p class="note">In der App trägst du nach jedem Zug die gesicherten Nüsse ein, bei einem verlorenen Zug 0.</p>`},
     {id:'r-tipps',t:'Tipps',c:'--c3',h:`<ul><li>Je weniger Würfel übrig sind, desto eher zeigen alle dasselbe Bild. Dann lieber früher aufhören.</li><li>Nur Eichhörnchen sind am Anfang eines Zugs kein Unglück: Du verlierst wenig und bekommst die Bonusrunde.</li></ul>`}
     ]
+  },
+  marvel:{
+    icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEE1QkUwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM0EyMzgwIi8+PC9saW5lYXJHcmFkaWVudD48cGF0dGVybiBpZD0iaHQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuNyIgZmlsbD0iI0ZGRiIgb3BhY2l0eT0iLjE4Ii8+PC9wYXR0ZXJuPjxjbGlwUGF0aCBpZD0idCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9InVybCgjYmcpIi8+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBkPSJNNjAsNjAgTDE1NS4wLDYwLjAgTDE1My4xLDc4LjlaIE02MCw2MCBMMTQ1LjYsMTAxLjIgTDEzNS43LDExNy40WiBNNjAsNjAgTDExOS4yLDEzNC4zIEwxMDMuMywxNDQuNlogTTYwLDYwIEw4MS4xLDE1Mi42IEw2Mi4zLDE1NS4wWiBNNjAsNjAgTDM4LjksMTUyLjYgTDIwLjksMTQ2LjZaIE02MCw2MCBMMC44LDEzNC4zIEwtMTIuOCwxMjEuMFogTTYwLDYwIEwtMjUuNiwxMDEuMiBMLTMyLjEsODMuNFogTTYwLDYwIEwtMzUuMCw2MC4wIEwtMzMuMSw0MS4xWiBNNjAsNjAgTC0yNS42LDE4LjggTC0xNS43LDIuNlogTTYwLDYwIEwwLjgsLTE0LjMgTDE2LjcsLTI0LjZaIE02MCw2MCBMMzguOSwtMzIuNiBMNTcuNywtMzUuMFogTTYwLDYwIEw4MS4xLC0zMi42IEw5OS4xLC0yNi42WiBNNjAsNjAgTDExOS4yLC0xNC4zIEwxMzIuOCwtMS4wWiBNNjAsNjAgTDE0NS42LDE4LjggTDE1Mi4xLDM2LjZaIiBmaWxsPSIjQzlBNkZGIiBvcGFjaXR5PSIuMzUiLz48L2c+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0idXJsKCNodCkiLz48ZyBzdHJva2U9IiMxNDEyMUMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMzggNjApIj48cmVjdCB4PSIxNiIgeT0iMjkiIHdpZHRoPSI0MiIgaGVpZ2h0PSI2MCIgcng9IjciIGZpbGw9IiMzNUI2QzkiLz48cmVjdCB4PSIyMiIgeT0iMzUiIHdpZHRoPSIzMCIgaGVpZ2h0PSI0OCIgcng9IjMuNSIgZmlsbD0iIzhCRTNFQyIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDIwIDgyIDYwKSI+PHJlY3QgeD0iNjIiIHk9IjI5IiB3aWR0aD0iNDIiIGhlaWdodD0iNjAiIHJ4PSI3IiBmaWxsPSIjRjA3OTNBIi8+PHJlY3QgeD0iNjgiIHk9IjM1IiB3aWR0aD0iMzAiIGhlaWdodD0iNDgiIHJ4PSIzLjUiIGZpbGw9IiNGRkMwOEEiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48cGF0aCBkPSJNNjguOSwyOC41IEw3My42LDQxLjUgTDg2LjcsMzcuMiBMODMuNSw1MC42IEw5Ni44LDU0LjEgTDg3LjAsNjMuNyBMOTYuMyw3My44IEw4Mi44LDc2LjUgTDg1LjIsOTAuMSBMNzIuNCw4NS4xIEw2Ny4wLDk3LjggTDU4LjksODYuNyBMNDcuNiw5NC40IEw0Ni44LDgwLjcgTDMzLjAsODEuMSBMMzkuOCw2OS4xIEwyOC4wLDYyLjAgTDQwLjIsNTUuNiBMMzQuMSw0My4zIEw0Ny44LDQ0LjQgTDQ5LjQsMzAuOCBMNjAuMywzOS4yWiIgZmlsbD0iIzE0MTIxQyIvPjxwYXRoIGQ9Ik02NS45LDI1LjUgTDcwLjYsMzguNSBMODMuNywzNC4yIEw4MC41LDQ3LjYgTDkzLjgsNTEuMSBMODQuMCw2MC43IEw5My4zLDcwLjggTDc5LjgsNzMuNSBMODIuMiw4Ny4xIEw2OS40LDgyLjEgTDY0LjAsOTQuOCBMNTUuOSw4My43IEw0NC42LDkxLjQgTDQzLjgsNzcuNyBMMzAuMCw3OC4xIEwzNi44LDY2LjEgTDI1LjAsNTkuMCBMMzcuMiw1Mi42IEwzMS4xLDQwLjMgTDQ0LjgsNDEuNCBMNDYuNCwyNy44IEw1Ny4zLDM2LjJaIiBmaWxsPSIjRkZEODRBIi8+PC9nPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGcgc3Ryb2tlPSIjMTQxMjFDIiBzdHJva2Utd2lkdGg9IjkiPjxwYXRoIGQ9Ik0zNiwxOSBRNjAsNiA4MiwxNyIvPjxwYXRoIGQ9Ik04NCwxMDEgUTYwLDExNCAzOCwxMDMiLz48L2c+PGcgc3Ryb2tlPSIjRkZGIiBzdHJva2Utd2lkdGg9IjQuNCI+PHBhdGggZD0iTTM2LDE5IFE2MCw2IDgyLDE3Ii8+PHBhdGggZD0iTTg0LDEwMSBRNjAsMTE0IDM4LDEwMyIvPjwvZz48L2c+PGcgZmlsbD0iI0ZGRiIgc3Ryb2tlPSIjMTQxMjFDIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkyLDI0IEw3OCwyNC41MDAgTDg2LDEwWiIvPjxwYXRoIGQ9Ik0yOCw5NiBMNDIsOTUuNTAwIEwzNCwxMTBaIi8+PC9nPjxwYXRoIGQ9Ik02NSwzNyBMNDcsNjMgSDU4IEw1Myw4NCBMNzUsNTUgSDYzIEw3MCwzN1oiIGZpbGw9IiNGRkYiIHN0cm9rZT0iIzE0MTIxQyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=',
+    name:'MARVEL Remix',title:'MARVEL <b class="y7">REMIX</b>',noArrows:true,meta:'2–6 Spieler · ca. 20 Min.',minP:2,maxP:6,kind:'cards',
+    rules:()=>[
+    {id:'r-ziel',t:'Worum geht’s',c:'--c1',h:`<p>Du stellst dir ein Blatt aus 7 Karten zusammen, die sich gegenseitig stärken oder stören. Wer am Ende das Blatt mit den <b>meisten Punkten</b> hat, gewinnt.</p>
+      <ul><li>2 bis 6 Personen, etwa 20 Minuten</li><li>61 Remix-Karten und 18 Schurken in zwei getrennten Stapeln</li></ul>`},
+    {id:'r-aufbau',t:'Aufbau',c:'--c2',h:`<ol><li>Mischt die Remix-Karten und die Schurken getrennt.</li><li>Jede Person bekommt 6 Remix-Karten und 1 Schurken.</li><li>Lasst in der Mitte Platz für die offene Ablage. Eine zufällige Person beginnt, dann geht es im Uhrzeigersinn.</li></ol>`},
+    {id:'r-runde',t:'Dein Zug',c:'--c3',h:`<p>Du nimmst genau eine Karte und legst danach eine offen ab. Für das Nehmen wählst du:</p><div class="flow">
+      <div><b class="n">1</b><p><b>Ablage:</b> eine beliebige offene Karte nehmen. Dann musst du eine andere Karte ablegen.</p></div>
+      <div><b class="n">2</b><p><b>Remix-Stapel:</b> die oberste Karte ziehen und eine beliebige ablegen.</p></div>
+      <div><b class="n">3</b><p><b>Schurken-Stapel:</b> die oberste Karte ziehen und eine beliebige ablegen.</p></div></div>`},
+    {id:'r-ende',t:'Spielende',c:'--c4',h:`<p>Sobald <b>10 Karten</b> in der Ablage liegen, ist das Spiel vorbei und alle werten ihr Blatt.</p>`},
+    {id:'r-wertung',t:'Wertung',c:'--c1',h:`<ol><li>Dein Blatt braucht mindestens einen <b>Helden oder Verbündeten</b> und mindestens einen <b>Schurken</b>. Sonst sind es 0 Punkte. Ausgeschaltete Karten zählen dafür nicht.</li>
+      <li>Zuerst die Schlagwörter klären, denn manche Karten ändern sie.</li><li>Grundwerte aller Karten zusammenzählen, einige sind negativ.</li><li>Alle Boni und Abzüge dazurechnen.</li></ol>
+      <p>Bei Gleichstand teilen sich die Führenden den Sieg.</p>
+      <p class="note">In der App tippst du nur die 7 Karten an, sie rechnet alles aus. Darfst du etwas entscheiden (zum Beispiel bei Vision oder X-Jet), nimmt sie die Wahl mit den meisten Punkten und zeigt sie an.</p>`},
+    {id:'r-begriffe',t:'Begriffe',c:'--c2',h:`<ul>
+      <li><b>Mit</b> (with): Der Bonus zählt höchstens einmal, egal wie oft er passt.</li>
+      <li><b>Je</b> (for each): Der Bonus zählt für jede passende Karte oder jedes passende Schlagwort. Steht ein Schlagwort zweimal auf einer Karte, zählt es doppelt.</li>
+      <li><b>Ausgeschaltet</b> (blanked): Die Karte bringt keine Punkte und wirkt auf nichts mehr, auch ihre Schlagwörter fallen weg. Schalten sich mehrere Karten aus, bestimmst du die Reihenfolge.</li>
+      <li><b>Verwandeln</b> (transform): Ist die Bedingung erfüllt, musst du die Karte umdrehen. Dann gilt nur noch die andere Seite.</li></ul>`},
+    {id:'r-tags',t:'Kartenarten und Schlagwörter',c:'--c3',h:`<p>Kartennamen stehen in der App auf Englisch. Die deutschen Begriffe hier sind sinngemäß übersetzt und können in deiner Ausgabe anders heißen.</p>
+      <ul><li><b>Arten:</b> Held (Hero), Verbündeter (Ally), Zustand (Condition), Ausrüstung (Equipment), Ort (Location), Manöver (Maneuver), Schurke (Villain)</li>
+      <li><b>Schlagwörter:</b> Tech, Wissen (Intel), Stärke (Strength), Agilität (Agility), Flug (Flight), Fernkampf (Range), Wakanda, Asgard, Mutant, Gamma, Würdig (Worthy), Stadt (Urban), Boss</li></ul>`},
+    {id:'r-sonder',t:'Besondere Karten',c:'--c4',h:`<ul>
+      <li><b>Loki:</b> Zieh am Ende eine Karte vom Remix-Stapel und zieh ihren Grundwert ab. Die gezogene Karte wirkt sonst auf nichts. In der App trägst du nur diese Zahl ein.</li>
+      <li><b>Rogue:</b> Steht statt eines Grundwerts ein Stern auf der Karte, zählt er als 0.</li>
+      <li><b>Cerebro:</b> Nimmst du es aus der Ablage, darfst du eine Handkarte mit einer Karte der Ablage tauschen, wenn eine von beiden Mutant hat.</li></ul>`},
+    {id:'r-tipps',t:'Tipps',c:'--c1',h:`<ul><li>Such dir früh ein oder zwei Schlagwörter und sammle Karten, die sie zählen.</li><li>Viele starke Schurken haben einen Haken. Nimm sie, wenn dein Blatt die Bedingung schon erfüllt.</li><li>Achte auf die Ablage: Bei 8 oder 9 Karten kann es sehr schnell vorbei sein.</li></ul>`}
+    ]
   }
 };
 const SOON=[];
+
+/* ---------- MARVEL Remix: Karten und Berechnung ----------
+   Schlagwörter stehen als Buchstaben, ein doppelter Buchstabe heißt: zweimal auf der Karte. */
+const MR_TAGS={T:'Tech',I:'Wissen',S:'Stärke',A:'Agilität',F:'Flug',R:'Fernkampf',W:'Wakanda',G:'Asgard',M:'Mutant',Y:'Gamma',O:'Würdig',U:'Stadt',B:'Boss'};
+const MR_TYPES={hero:['Helden','Held','#2F6FD6'],ally:['Verbündete','Verbündeter','#2E8B57'],cond:['Zustände','Zustand','#8A5BC7'],equip:['Ausrüstung','Ausrüstung','#B8741A'],loc:['Orte','Ort','#1F8A93'],man:['Manöver','Manöver','#C2478A'],vil:['Schurken','Schurke','#C23A3A']};
+const MR_HAND=7;
+const MR={};
+{
+  /* Bausteine: b = Bonuspunkte, off = schaltet sich selbst aus, hit = schaltet andere aus,
+     tr = Rückseite, u = Schlagwörter, die für die Karte zählen */
+  const each=(p,t,other)=>({u:t,b:x=>p*x.n(t,other)});
+  const eachType=(p,ty,other)=>({u:'',b:x=>p*x.ty(ty,other)});
+  const pair=(p,a,b)=>({u:a+b,b:x=>p*Math.min(x.n(a),x.n(b))});
+  const when=(p,f,u)=>({u:u||'',b:x=>f(x)?p:0});
+  const unless=(f,u)=>({u,b:x=>f(x)?0:-20});
+  const needs=(f,u)=>({u:u||'',off:x=>!f(x)});
+  const city=x=>x.tt('loc','U'),boss=x=>x.tt('vil','B'),HA=['hero','ally'];
+  const add=(type,list)=>list.forEach(([id,name,de,p,t,text,rule])=>{MR[id]=Object.assign({id,type,name,de,p,t,text:text||'',u:''},rule)});
+  add('hero',[
+    ['angel','Angel','',6,'AFM'],
+    ['beast','Beast','',6,'TAM'],
+    ['panther','Black Panther','',4,'AW','+5 je anderes Wakanda',each(5,'W',1)],
+    ['widow','Black Widow','',6,'IAA'],
+    ['banner','Bruce Banner','Hulk',1,'TY','Wird mit einem anderen Gamma zu Hulk (13)',{u:'Y',tr:{name:'Hulk',p:13,t:'SSSY',when:x=>x.n('Y',1)>0}}],
+    ['cap','Captain America','',4,'AO','+2 je anderer Held, +4 mit Vibranium Shield',{b:x=>2*x.ty('hero',1)+(x.has('shield')?4:0)}],
+    ['colossus','Colossus','',6,'SSM'],
+    ['cyclops','Cyclops','',4,'RM','+3 je anderer Mutant',each(3,'M',1)],
+    ['falcon','Falcon','',6,'TFR'],
+    ['hawkeye','Hawkeye','',5,'TRR'],
+    ['jean','Jean Grey','Phoenix',3,'IRM','Wird mit zwei anderen Mutant zu Phoenix (9)',{u:'M',tr:{name:'Phoenix',p:9,t:'IRRFM',when:x=>x.n('M',1)>1}}],
+    ['profx','Professor X','',3,'IM','Je +6 mit Cerebro und mit Xavier Mansion',{b:x=>(x.has('cerebro')?6:0)+(x.has('mansion')?6:0)}],
+    ['rogue','Rogue','',0,'M','Übernimmt Grundwert und ein Schlagwort eines anderen Helden'],
+    ['shadowcat','Shadowcat','',4,'TM','+4 mit einem Ort',when(4,x=>x.ty('loc'))],
+    ['shehulk','She-Hulk','',4,'SY','+5 je anderes Gamma',each(5,'Y',1)],
+    ['shuri','Shuri','',2,'TW','Sie und ein anderer Held oder Verbündeter erhalten je Stärke, Fernkampf oder Agilität'],
+    ['spidey','Spider-Man','',5,'SA','+5 und Flug mit einem Ort mit Stadt',when(5,city)],
+    ['storm','Storm','',4,'FRM'],
+    ['thor','Thor Odinson','God of Thunder',4,'SGO','Wird mit Mjolnir oder zwei Verbündeten zu God of Thunder (12)',{tr:{name:'God of Thunder',p:12,t:'SFRGO',when:x=>x.has('mjolnir')||x.ty('ally')>1}}],
+    ['stark','Tony Stark','Iron Man',3,'TR','Wird mit zwei Wissen zu Iron Man (8)',{u:'I',tr:{name:'Iron Man',p:8,t:'TSFR',when:x=>x.n('I')>1}}],
+    ['valkyrie','Valkyrie','',7,'SFG'],
+    ['vision','Vision','',3,'O','Erhält zwei verschiedene: Stärke, Flug, Tech oder Fernkampf'],
+    ['wolverine','Wolverine','',4,'AM','+6 mit einem Schurken mit Boss',when(6,boss)]
+  ]);
+  add('ally',[
+    ['dora','Dora Milaje','',6,'IAW'],
+    ['forge','Forge','',4,'TM','+4 je Ausrüstung',eachType(4,'equip')],
+    ['heimdall','Heimdall','',4,'IG','+6 mit Bifrost',when(6,x=>x.has('bifrost'))],
+    ['hulkops','Hulk Operations','',4,'TRY'],
+    ['jane','Jane Foster','',5,'TO','+8 mit Thor Odinson oder God of Thunder',when(8,x=>x.has('thor'))],
+    ['lockheed','Lockheed','',5,'FR','+7 mit Shadowcat',when(7,x=>x.has('shadowcat'))],
+    ['moira','Moira MacTaggert','',3,'TI','Ein Held mit Mutant zählt eines seiner Schlagwörter doppelt']
+  ]);
+  add('cond',[
+    ['assembled','Assembled','Versammelt',0,'','+4 je Held',eachType(4,'hero')],
+    ['berserk','Berserk','Berserker',18,'SY','−3 je Held oder Verbündeter außer einem, −3 je Stadt',{u:'U',b:x=>-3*(Math.max(0,x.ty(HA)-1)+x.n('U'))}],
+    ['fearless','Fearless','Furchtlos',16,'A','Ausgeschaltet bei mehr als einem Helden',needs(x=>x.ty('hero')<2)],
+    ['secret','Secret ID','Geheime Identität',8,'I','Nur mit einem Helden und einem Ort mit Stadt',needs(x=>x.ty('hero')&&city(x))],
+    ['worthy','Worthy','Würdig',11,'O','Nur mit einem Schurken mit Grundwert über 12',needs(x=>x.on.some(c=>c.d.type==='vil'&&c.p>12))]
+  ]);
+  add('equip',[
+    ['arc','Arc Reactor','Arc-Reaktor',0,'','+9 je Tech',each(9,'T')],
+    ['cerebro','Cerebro','',8,'I','Wirkt nur während des Spiels'],
+    ['mjolnir','Mjolnir','Mjölnir',10,'FRG','Nur mit Worthy oder einem Helden oder Verbündeten mit Würdig',needs(x=>x.has('worthy')||x.tt(HA,'O'),'O')],
+    ['spear','Spear of Bashenga','Speer von Bashenga',0,'W','+7 je andere Ausrüstung und je anderes Wakanda',{u:'W',b:x=>7*(x.ty('equip',1)+x.n('W',1))}],
+    ['shield','Vibranium Shield','Vibranium-Schild',9,'SR','Nur mit einem Helden mit Agilität',needs(x=>x.tt('hero','A'),'A')],
+    ['xjet','X-Jet','',7,'','Jeder Held und Verbündete ohne Flug erhält Flug, einer davon Fernkampf']
+  ]);
+  add('loc',[
+    ['bifrost','Bifrost','',0,'G','+11 mit einem zweiten Ort',when(11,x=>x.ty('loc',1))],
+    ['birnin','Birnin Zana','',0,'TWU','+7 je anderes Wakanda',each(7,'W',1)],
+    ['factory','Factory','Fabrik',0,'','+5 je Tech und je Agilität',each(5,'TA')],
+    ['debris','Falling Debris','Fallende Trümmer',0,'U','+4 je Stärke und je Flug',each(4,'SF')],
+    ['halls','Halls of Asgard','Hallen von Asgard',0,'GU','+9 je anderes Asgard',each(9,'G',1)],
+    ['lair','Hidden Lair','Geheimversteck',16,'','Schaltet einen Schurken aus, außer mit zwei Wissen',{u:'I',hit:x=>x.n('I')>1?null:['vil']}],
+    ['chase','High Speed Chase','Verfolgungsjagd',0,'U','+3 je Agilität, je Flug und je Fernkampf',each(3,'AFR')],
+    ['krakoa','Krakoa, the Living Island','Krakoa, die lebende Insel',0,'','+5 je Mutant',each(5,'M')],
+    ['madripoor','Madripoor','',0,'U','+8 je Wissen',each(8,'I')],
+    ['fortress','Remote Fortress','Abgelegene Festung',15,'','Nur mit einem Schurken mit Boss',needs(boss)],
+    ['train','Runaway Train','Außer Kontrolle geratener Zug',0,'U','+4 je Stärke und je Tech',each(4,'ST')],
+    ['skyscraper','Skyscraper','Wolkenkratzer',0,'U','+4 je Agilität und je Flug',each(4,'AF')],
+    ['mansion','Xavier Mansion','Xaviers Villa',4,'','Bis zu drei Helden mit Mutant zählen je eines ihrer Schlagwörter doppelt']
+  ]);
+  add('man',[
+    ['crossfire','Avoid Crossfire','Kreuzfeuer ausweichen',0,'','Je Fernkampf +5, bei zwei Karten mit Fernkampf +7, ab drei Karten +9',{u:'R',b:x=>x.n('R')*[0,5,7,9][Math.min(3,x.cards('R'))]}],
+    ['gadgets','Build Gadgets','Geräte bauen',0,'','+13 je Paar aus Tech und Wissen',pair(13,'T','I')],
+    ['weakness','Discover Weakness','Schwäche entdecken',0,'','+11 je Paar aus Wissen und Agilität',pair(11,'I','A')],
+    ['ground','Find Higher Ground','Höhere Position finden',0,'','+10 je Paar aus Flug und Fernkampf',pair(10,'F','R')],
+    ['hack','Hack In','Einhacken',0,'I','+6 je Tech, jedes Tech zählt auch als Wissen',each(6,'T')],
+    ['shot','Precise Shot','Präziser Schuss',0,'','+12 je Paar aus Wissen und Fernkampf',pair(12,'I','R')],
+    ['car','Throw Car','Auto werfen',0,'R','+14 mit Stärke und einem Ort mit Stadt',when(14,x=>x.n('S')&&city(x),'S')]
+  ]);
+  add('vil',[
+    ['abomination','Abomination','',13,'Y','−20, außer mit zwei Stärke',unless(x=>x.n('S')>1,'S')],
+    ['zemo','Baron Zemo','',15,'B','−3 je Held',eachType(-3,'hero')],
+    ['blackcat','Black Cat','',8,'','+5 mit einem Ort mit Stadt, −5 je Manöver',{b:x=>(city(x)?5:0)-5*x.ty('man')}],
+    ['hela','Hela','',18,'G','−20, außer mit zwei anderen Asgard',unless(x=>x.n('G',1)>1,'G')],
+    ['juggernaut','Juggernaut','',16,'M','Schaltet einen Ort aus',{hit:()=>['loc']}],
+    ['kang','Kang','',-10,'','+5 je verschiedenes Schlagwort im Blatt',{any:1,b:x=>5*x.kinds()}],
+    ['killmonger','Killmonger','',-9,'W','+9 je anderes Wakanda',each(9,'W',1)],
+    ['kingpin','Kingpin','',13,'B','Nur mit einem Ort mit Stadt',needs(city)],
+    ['loki','Loki','',15,'G','Am Ende eine Remix-Karte ziehen und ihren Grundwert abziehen'],
+    ['magneto','Magneto','',17,'MB','Schaltet alle Ausrüstung aus, Tech zählt nicht',{all:['equip']}],
+    ['mystique','Mystique','',14,'M','−20, außer mit zwei Wissen oder drei Karten mit gleichem Schlagwort',{u:'I',any:1,b:x=>x.n('I')>1||x.shared()>2?0:-20}],
+    ['sauron','Sauron','',-7,'','+7 je Flug und je Fernkampf',each(7,'FR')],
+    ['selene','Selene','',25,'M','Schaltet einen Helden oder Verbündeten aus und zieht dessen Grundwert ab',{hit:()=>HA}],
+    ['sentinels','Sentinels','',12,'','−20, außer mit zwei Mutant',unless(x=>x.n('M')>1,'M')],
+    ['taskmaster','Taskmaster','',11,'','Schaltet alle Manöver aus',{all:['man']}],
+    ['leader','The Leader','',12,'YB','−3 je Stärke und je anderes Gamma',{u:'SY',b:x=>-3*(x.n('S')+x.n('Y',1))}],
+    ['toad','Toad','',14,'M','Nur mit einem anderen Schurken mit Boss',needs(boss)],
+    ['ultron','Ultron','',14,'B','−20, außer mit zwei Tech',unless(x=>x.n('T')>1,'T')]
+  ]);
+}
+/* Beste Wertung eines Blatts: probiert alle erlaubten Entscheidungen und Reihenfolgen durch.
+   Rückgabe: total, valid, rows (je Karte) und picks (getroffene Entscheidungen) */
+function mrScore(ids,loki){
+  const D=ids.map(id=>MR[id]),n=D.length,at=id=>ids.indexOf(id),full=n===MR_HAND;
+  const isHA=d=>d.type==='hero'||d.type==='ally';
+  const any=D.some(d=>d.any),counted=new Set(D.map(d=>d.u).join('')),useful=t=>any||counted.has(t);
+  const iV=at('vision'),iS=at('shuri'),iX=at('xjet'),iR=at('rogue'),iP=at('spidey'),iMo=at('moira'),iXa=at('mansion'),iMa=at('magneto'),iH=at('hack'),iSe=at('selene'),iL=at('loki');
+  const idx=f=>D.map((d,i)=>f(d,i)?i:-1).filter(i=>i>=0);
+  /* welche Schlagwörter eine Karte überhaupt bekommen kann, damit nichts Unmögliches probiert wird */
+  const canHave=i=>[...new Set(D[i].t+(D[i].tr?D[i].tr.t:'')+(iX>=0?'FR':'')+(iS>=0?'SRA':'')+(i===iV?'SFTR':'')+(i===iP?'F':''))];
+  const opt={v:[''],s:[''],o:[null],x:[-1],r:[null],m:[null],h:[[]]};
+  if(iV>=0){const seen=new Set();opt.v=['SF','ST','SR','FT','FR','TR'].map(p=>[...p].filter(useful).join('')).filter(p=>!seen.has(p)&&seen.add(p))}
+  if(iS>=0){const t=[...'SRA'].filter(useful);opt.s=[''].concat(t);
+    idx((d,i)=>isHA(d)&&i!==iS).forEach(i=>t.forEach(k=>opt.o.push([i,k])))}
+  if(iX>=0){const c=idx(isHA);if(c.length)opt.x=useful('R')?c:[c[0]]}
+  if(iR>=0){const c=idx((d,i)=>d.type==='hero'&&i!==iR);if(c.length){opt.r=[];c.forEach(i=>[''].concat(canHave(i).filter(useful)).forEach(k=>opt.r.push([i,k])))}}
+  const dbl=idx((d,i)=>d.type==='hero'&&d.t.includes('M')).map(i=>(i===iR?Object.keys(MR_TAGS):canHave(i)).filter(t=>counted.has(t)).map(k=>[i,k]));
+  if(iMo>=0)dbl.forEach(l=>opt.m.push(...l));
+  if(iXa>=0){let c=[[]];dbl.forEach(l=>{c=c.concat(...c.filter(a=>a.length<3).map(a=>l.map(e=>a.concat([e]))))});opt.h=c}
+
+  let ch,best=null,tags,face,out,by;
+  const on=i=>!out[i];
+  const ctx=D.map((d,i)=>({
+    n(t,other){let c=0;for(let j=0;j<n;j++)if(!out[j]&&!(other&&j===i))for(const k of tags[j])if(t.includes(k))c++;return c},
+    ty(t,other){let c=0;for(let j=0;j<n;j++)if(!out[j]&&!(other&&j===i)&&(t===D[j].type||Array.isArray(t)&&t.includes(D[j].type)))c++;return c},
+    tt(t,k){for(let j=0;j<n;j++)if(!out[j]&&(t===D[j].type||Array.isArray(t)&&t.includes(D[j].type))&&tags[j].includes(k))return true;return false},
+    has(id){const j=at(id);return j>=0&&!out[j]},
+    cards(k){let c=0;for(let j=0;j<n;j++)if(!out[j]&&tags[j].includes(k))c++;return c},
+    kinds(){const s=new Set();for(let j=0;j<n;j++)if(!out[j])for(const k of tags[j])s.add(k);return s.size},
+    shared(){return Math.max(...Object.keys(MR_TAGS).map(k=>this.cards(k)))},
+    get on(){return D.map((d,j)=>({d,p:d.p,j})).filter(c=>!out[c.j])}
+  }));
+  const power=i=>i===iR?(ch.r&&on(ch.r[0])?front(ch.r[0]).p:0):front(i).p;
+  const front=i=>face[i]?D[i].tr:D[i];
+  function setTags(){
+    tags=D.map((d,i)=>out[i]?'':front(i).t);
+    const give=(i,k)=>{if(k&&!out[i])tags[i]+=k};
+    if(iV>=0)give(iV,ch.v);
+    if(iP>=0&&ctx[iP].tt('loc','U'))give(iP,'F');
+    if(iS>=0&&on(iS)){give(iS,ch.s);if(ch.o)give(ch.o[0],ch.o[1])}
+    if(iX>=0&&on(iX)){if(ch.x>=0)give(ch.x,'R');D.forEach((d,i)=>{if(isHA(d)&&!out[i]&&!tags[i].includes('F'))give(i,'F')})}
+    if(iR>=0&&ch.r&&tags[ch.r[0]].includes(ch.r[1]))give(iR,ch.r[1]);
+    const twice=[];if(iMo>=0&&on(iMo)&&ch.m)twice.push(ch.m);if(iXa>=0&&on(iXa))twice.push(...ch.h);
+    twice.forEach(([i,k])=>{if(tags[i].includes(k))give(i,k)});
+    if(iMa>=0&&on(iMa))tags=tags.map(t=>t.replace(/T/g,''));
+    if(iH>=0&&on(iH))tags=tags.map(t=>t+'I'.repeat(t.split('T').length-1));
+  }
+  function settle(){for(let r=0;r<6;r++){setTags();let same=true;
+    D.forEach((d,i)=>{if(d.tr&&!out[i]){const w=!!d.tr.when(ctx[i]);if(w!==face[i]){face[i]=w;same=false}}});if(same)return}}
+  function finish(){
+    const rows=D.map((d,i)=>{if(out[i])return {id:d.id,off:by[i],pts:0};
+      const p=power(i);let b=d.b?d.b(ctx[i]):0;
+      if(i===iL)b-=+loki||0;
+      if(i===iSe){const v=by.indexOf(iSe);if(v>=0)b-=front(v).p}
+      return {id:d.id,name:front(i).name,p,b,pts:p+b}});
+    const sum=rows.reduce((a,r)=>a+r.pts,0);
+    const valid=D.some((d,i)=>on(i)&&isHA(d))&&D.some((d,i)=>on(i)&&d.type==='vil');
+    const total=full&&!valid?0:sum;
+    if(!best||total>best.total||total===best.total&&(valid>best.valid||valid===best.valid&&sum>best.sum)){
+      const picks=[],nm=i=>front(i).name,tn=t=>[...t].map(k=>MR_TAGS[k]).join(' und ');
+      if(iV>=0&&on(iV)&&ch.v)picks.push(['Vision',tn(ch.v)]);
+      if(iS>=0&&on(iS)){const l=[];if(ch.s)l.push('selbst '+tn(ch.s));if(ch.o&&on(ch.o[0]))l.push(nm(ch.o[0])+' '+tn(ch.o[1]));if(l.length)picks.push(['Shuri',l.join(', ')])}
+      if(iX>=0&&on(iX)&&ch.x>=0&&on(ch.x)&&useful('R'))picks.push(['X-Jet','Fernkampf für '+nm(ch.x)]);
+      if(iR>=0&&on(iR)&&ch.r&&on(ch.r[0]))picks.push(['Rogue','kopiert '+nm(ch.r[0])+(ch.r[1]&&tags[iR].includes(ch.r[1])?' mit '+tn(ch.r[1]):'')]);
+      const tw=([i,k])=>on(i)&&tags[i].includes(k)?nm(i)+' '+tn(k):'';
+      if(iMo>=0&&on(iMo)&&ch.m&&tw(ch.m))picks.push(['Moira MacTaggert','doppelt: '+tw(ch.m)]);
+      if(iXa>=0&&on(iXa)){const l=ch.h.map(tw).filter(Boolean);if(l.length)picks.push(['Xavier Mansion','doppelt: '+l.join(', ')])}
+      best={total,sum,valid,rows:rows.map(r=>r.off==null?r:{id:r.id,name:MR[r.id].name,pts:0,off:D[r.off].id===r.id?'':D[r.off].name}),picks};
+    }
+  }
+  /* Ausschalten der Reihe nach: Die Reihenfolge ist frei wählbar, also wird jede geprüft */
+  const acts=idx(d=>d.off||d.hit||d.all);
+  let seen;
+  function walk(left){
+    const key=left.join()+'|'+by.join()+'|'+face.map(Number).join('');if(seen.has(key))return;seen.add(key);
+    if(!left.length)return finish();
+    left.forEach(i=>{
+      const rest=left.filter(j=>j!==i),d=D[i],x=ctx[i];
+      if(out[i])return walk(rest);
+      let ways=[[]];
+      if(d.off)ways=d.off(x)?[[i]]:[[]];
+      else if(d.all)ways=[idx((c,j)=>on(j)&&d.all.includes(c.type))];
+      else{const t=d.hit(x),c=t?idx((e,j)=>on(j)&&t.includes(e.type)):[];if(c.length)ways=c.map(j=>[j])}
+      ways.forEach(w=>{const k=[tags,face,out,by];
+        if(w.length){face=face.slice();out=out.slice();by=by.slice();w.forEach(j=>{out[j]=true;by[j]=i});settle()}
+        walk(rest);[tags,face,out,by]=k});
+    });
+  }
+  for(const v of opt.v)for(const s of opt.s)for(const o of opt.o)for(const x of opt.x)for(const r of opt.r)for(const m of opt.m)for(const h of opt.h){
+    ch={v,s,o,x,r,m,h};out=D.map(()=>false);by=D.map(()=>null);face=D.map(()=>false);seen=new Set();settle();walk(acts)}
+  return best||{total:0,sum:0,valid:false,rows:[],picks:[]};
+}
 
 /* ---------- Zustand ---------- */
 let S={view:'spiel',game:store.get('game','faraway'),mode:'mein',
@@ -397,7 +666,8 @@ let S={view:'spiel',game:store.get('game','faraway'),mode:'mein',
   foto:{name:'Spieler 1',v:{},img:null},
   alle:{phase:'setup',players:['Spieler 1','Spieler 2'],step:0,pi:0,v:{},buf:'',tb:{}},
   f7:{phase:'setup',players:['Spieler 1','Spieler 2','Spieler 3'],rounds:[],r:0,pi:0,buf:''},
-  nuesse:{phase:'setup',players:['Spieler 1','Spieler 2'],rounds:[],r:0,pi:0,buf:''}
+  nuesse:{phase:'setup',players:['Spieler 1','Spieler 2'],rounds:[],r:0,pi:0,buf:''},
+  marvel:{mein:{name:'Spieler 1',hand:[],loki:null},alle:{phase:'setup',pi:0,players:[1,2].map(n=>({name:'Spieler '+n,hand:[],loki:null}))}}
 };
 const draft=store.get('draft',null);
 if(draft&&draft.mein){S=Object.assign(S,draft,{view:S.view});for(const o of [S.mein,S.foto])if(o&&o.name==='Ich')o.name='Spieler 1';if(S.alle&&S.alle.players)S.alle.players=S.alle.players.map((p,i)=>p==='Kevin'?'Spieler '+(i+1):p)}
@@ -434,9 +704,16 @@ if(S.mode==='foto')S.mode='mein';
     if(f.phase!=='setup'&&!f.rounds.length)f.phase='setup';
   }
   });
+  const m=isObj(S.marvel)?S.marvel:{},used=new Set();
+  const blatt=(p,i,u)=>{p=isObj(p)?p:{};return {name:typeof p.name==='string'?p.name:'Spieler '+(i+1),loki:typeof p.loki==='number'?p.loki:null,
+    hand:(Array.isArray(p.hand)?p.hand:[]).filter(c=>typeof c==='string'&&Object.keys(MR).indexOf(c)>=0&&!u.has(c)&&u.add(c)).slice(0,MR_HAND)}};
+  const ma=isObj(m.alle)?m.alle:{},mp=Array.isArray(ma.players)?ma.players.slice(0,6):[];
+  while(mp.length<2)mp.push(null);
+  S.marvel={mein:blatt(m.mein,0,new Set()),alle:{phase:['setup','play','done'].indexOf(ma.phase)>=0?ma.phase:'setup',pi:ma.pi>=0&&ma.pi<mp.length?ma.pi:0,players:mp.map((p,i)=>blatt(p,i,used))}};
+  if(S.marvel.alle.phase==='done'&&S.marvel.alle.players.some(p=>p.hand.length<MR_HAND))S.marvel.alle.phase='play';
 })();
 const hot=window.claude&&window.claude.hot;
-const saveDraft=()=>{const d={game:S.game,mode:S.mode,mein:S.mein,foto:Object.assign({},S.foto,{img:null}),alle:S.alle,f7:S.f7,nuesse:S.nuesse};store.set('draft',d)};
+const saveDraft=()=>{const d={game:S.game,mode:S.mode,mein:S.mein,foto:Object.assign({},S.foto,{img:null}),alle:S.alle,f7:S.f7,nuesse:S.nuesse,marvel:S.marvel};store.set('draft',d)};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 
 const G=()=>GAMES[S.game];
@@ -643,8 +920,114 @@ function renderMode(){
   $('modes').style.display=G().kind==='rounds'?'none':'';
   if(G().kind==='rounds'){renderF7();return}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  $('modeSub').textContent=G().kind==='cards'?'Blatt für Blatt':'reihum ansagen';
+  if(G().kind==='cards'){if(S.mode==='mein')renderMrMein();else renderMrAlle();return}
   if(S.mode==='mein')renderMein(S.mein,false);
   else renderAlle();
+}
+
+/* ---------- MARVEL Remix: Blatt eintippen und auswerten ---------- */
+let mrType='hero',mrQ='';
+const mrSign=n=>n<0?'−'+(-n):'+'+n;
+const mrNum=n=>n<0?'−'+(-n):String(n);
+const mrTags=t=>[...t].map(k=>`<i>${MR_TAGS[k]}</i>`).join('');
+const mrRes=o=>mrScore(o.hand,o.loki);
+/* was am Blatt noch fehlt, damit es Punkte bringt */
+function mrMissing(res){
+  const on=res.rows.filter(r=>r.off==null).map(r=>MR[r.id].type);
+  const m=[];if(!on.some(t=>t==='hero'||t==='ally'))m.push('ein Held oder Verbündeter');if(on.indexOf('vil')<0)m.push('ein Schurke');
+  return m.join(' und ')}
+function mrRows(res){
+  return `<div class="mrrows">${res.rows.map(r=>`<div class="${r.off!=null?'off':''}"><span class="mrdot" style="background:${MR_TYPES[MR[r.id].type][2]}"></span><span><b>${esc(r.name)}</b><small>${r.off!=null?(r.off?'ausgeschaltet durch '+esc(r.off):'ausgeschaltet, Bedingung nicht erfüllt'):'Grundwert '+mrNum(r.p)+(r.b?' · '+(r.id==='loki'?'gezogene Karte ':r.b<0?'Abzug ':'Bonus ')+mrSign(r.b):'')}</small></span><b>${r.off!=null?'–':mrNum(r.pts)}</b></div>`).join('')}</div>
+  ${res.picks.length?`<p class="note"><b>So entschieden, damit es am meisten bringt:</b><br>${res.picks.map(p=>`${esc(p[0])}: ${esc(p[1])}`).join('<br>')}</p>`:''}
+  ${res.rows.length===MR_HAND&&!res.valid?`<p class="note"><b>0 Punkte:</b> Es fehlt ${mrMissing(res)}. Ausgeschaltete Karten zählen dafür nicht.</p>`:''}`}
+/* o = {hand:[Karten], loki}, taken = Karten der anderen {id:Name}, foot = Knöpfe unter dem fertigen Blatt */
+function mrPicker(box,o,taken,foot,bind){
+  const n=o.hand.length,res=mrRes(o),full=n===MR_HAND,miss=full&&!res.valid?mrMissing(res):'';
+  const pts={};res.rows.forEach(r=>pts[r.id]=r.off!=null?'aus':mrNum(r.pts));
+  const top=`<div class="total mrtot"><span><b class="cnt">${n} von ${MR_HAND} Karten</b><br><span class="small">${full?(miss?'Es fehlt '+miss:'Blatt fertig gerechnet'):n?'Zwischenstand':'Karten antippen'}</span></span><b>${mrNum(res.total)}</b></div>
+    ${n?`<div class="mrtray">${o.hand.map(id=>`<button data-rm="${id}" style="--k:${MR_TYPES[MR[id].type][2]}" aria-label="${esc(MR[id].name)} entfernen"><span>${esc(res.rows.find(r=>r.id===id).name)}</span><b>${pts[id]}</b><i>✕</i></button>`).join('')}</div>`:''}
+    ${o.hand.indexOf('loki')>=0?`<div class="card mrloki"><label for="mrloki" class="grow"><b>Loki: gezogene Karte</b><br><span class="mut small">Grundwert der Karte, die am Ende vom Remix-Stapel gezogen wird</span></label><input type="number" inputmode="numeric" id="mrloki" min="0" max="18" value="${o.loki==null?'':o.loki}" placeholder="0" aria-label="Grundwert der gezogenen Karte"></div>`:''}`;
+  const redraw=()=>{saveDraft();mrPicker(box,o,taken,foot,bind)};
+  const old=$('mrlist'),y=old?old.getBoundingClientRect().top:null;
+  if(full){
+    box.innerHTML=`<div class="mr">${top}<div class="card"><h3 style="margin-bottom:8px">So gerechnet</h3>${mrRows(res)}</div><p class="note">Zum Ändern oben eine Karte antippen, dann ist ihr Platz wieder frei.</p>${foot(true,res)}</div>`;
+  }else{
+    const q=mrQ.trim().toLowerCase();
+    const list=()=>{const s=mrQ.trim().toLowerCase();
+      const l=Object.values(MR).filter(c=>s?(c.name+' '+c.de+' '+(c.tr?c.tr.name:'')).toLowerCase().includes(s):c.type===mrType).sort((a,b)=>a.name.localeCompare(b.name));
+      return l.length?l.map(c=>{const mine=o.hand.indexOf(c.id)>=0,t=taken[c.id];return `<button class="mrcard" data-c="${c.id}" aria-pressed="${mine}" ${t?'disabled':''}><span class="pw" style="background:${MR_TYPES[c.type][2]}">${mrNum(c.p)}</span><span><b>${esc(c.name)}</b>${c.de?` <small class="mut">${esc(c.de)}</small>`:''}${c.t?`<span class="tg">${mrTags(c.t)}</span>`:''}${c.text?`<small class="tx">${c.text}</small>`:''}${t?`<small class="tx">liegt bei ${esc(t)}</small>`:''}</span><span class="ck">${mine?'✓':'+'}</span></button>`}).join(''):'<div class="empty">Keine Karte gefunden.</div>'};
+    box.innerHTML=`<div class="mr">${top}
+      <input type="text" id="mrq" value="${esc(mrQ)}" placeholder="Karte suchen" aria-label="Karte suchen" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="mrtypes" ${q?'style="opacity:.45"':''}>${Object.entries(MR_TYPES).map(([k,v])=>`<button data-t="${k}" aria-pressed="${!q&&k===mrType}" style="--k:${v[2]}">${v[0]}</button>`).join('')}</div>
+      <div id="mrlist">${list()}</div>${foot(false,res)}</div>`;
+    const bindList=()=>{$('mrlist').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,i=o.hand.indexOf(id);
+      if(i>=0){o.hand.splice(i,1);if(id==='loki')o.loki=null}else o.hand.push(id);
+      if(o.hand.length===MR_HAND)mrQ='';redraw();if(o.hand.length===MR_HAND)window.scrollTo(0,0)})};
+    bindList();
+    $('mrq').oninput=e=>{mrQ=e.target.value;$('mrlist').innerHTML=list();bindList();const s=mrQ.trim();box.querySelector('.mrtypes').style.opacity=s?.45:'';box.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',!s&&b.dataset.t===mrType))};
+    const types=box.querySelector('.mrtypes');types.scrollLeft=mrPicker.x||0;types.onscroll=()=>{mrPicker.x=types.scrollLeft};
+    box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mrType=b.dataset.t;mrQ='';redraw()});
+    /* Liste an ihrer Stelle halten, wenn oben eine Karte dazukommt */
+    if(y!=null)window.scrollBy(0,$('mrlist').getBoundingClientRect().top-y);
+  }
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{o.hand.splice(o.hand.indexOf(b.dataset.rm),1);if(b.dataset.rm==='loki')o.loki=null;redraw()});
+  if($('mrloki'))$('mrloki').onchange=e=>{const v=parseInt(e.target.value,10);o.loki=isNaN(v)?null:Math.max(0,Math.min(18,v));redraw()};
+  bind&&bind(redraw,res);
+}
+const mrRec=(o,name)=>{const r=mrRes(o);return {name,v:{},total:r.total,hand:r.rows.map(x=>[x.name,x.off!=null?null:x.pts]),loki:o.hand.indexOf('loki')>=0?o.loki||0:undefined}};
+function renderMrMein(){
+  const o=S.marvel.mein;
+  mrPicker($('modeBody'),o,{},full=>`<div class="row" style="margin-top:14px;flex-wrap:nowrap"><input type="text" id="pname" class="grow" value="${esc(o.name)}" maxlength="24" aria-label="Name" placeholder="Name"><button class="btn ghost" id="reset" ${o.hand.length?'':'disabled'} style="padding:0 12px">Leeren</button>${full?'<button class="btn pri" id="save" style="padding:0 14px;--acc:var(--c3);--on:var(--on3)">Speichern</button>':''}</div>`,redraw=>{
+    $('pname').oninput=e=>{o.name=e.target.value;saveDraft()};
+    $('reset').onclick=()=>{o.hand=[];o.loki=null;redraw();window.scrollTo(0,0)};
+    if($('save'))$('save').onclick=()=>{const p=mrRec(o,o.name.trim()||'Spieler 1');
+      if(!addResult({id:Date.now(),ts:Date.now(),game:S.game,mode:'mein',players:[p]}))return;o.hand=[];o.loki=null;redraw();toast('Wertung gespeichert')};
+  });
+}
+function renderMrAlle(){
+  const a=S.marvel.alle,g=G(),box=$('modeBody'),ps=a.players,again=()=>{saveDraft();renderMrAlle()};
+  if(a.phase==='setup'){
+    box.innerHTML=`<div class="card stack">
+      <div><h3>Spieler</h3><p class="mut small" style="margin-top:4px">Danach tippt ihr nacheinander die ${MR_HAND} Karten jedes Blatts an. Die App rechnet die Punkte aus.</p></div>
+      <div class="stack">${ps.map((p,i)=>`<div class="row"><span class="badge" style="background:var(${PCOL(i)});color:var(${PCOL(i).replace('c','on')})">${i+1}</span><input type="text" class="grow" id="mn${i}" value="${esc(p.name)}" maxlength="20" aria-label="Name Spieler ${i+1}">
+        <button class="btn ghost" data-up="${i}" aria-label="nach oben" style="padding:0;width:44px" ${i?'':'disabled'}>↑</button>
+        <button class="btn ghost" data-del="${i}" aria-label="entfernen" style="padding:0;width:44px" ${ps.length>g.minP?'':'disabled'}>✕</button></div>`).join('')}</div>
+      <button class="btn ghost full" id="maddp" ${ps.length<g.maxP?'':'disabled'}>+ Spieler hinzufügen</button>
+      <button class="btn pri full" id="mstart" style="--acc:var(--c2);--on:var(--on2)">${ps.some(p=>p.hand.length)?'Weiter mit den Blättern':'Wertung starten'}</button></div>`;
+    ps.forEach((p,i)=>$('mn'+i).oninput=e=>{p.name=e.target.value;saveDraft()});
+    box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ps.splice(+b.dataset.del,1);again()});
+    box.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[ps[i-1],ps[i]]=[ps[i],ps[i-1]];again()});
+    $('maddp').onclick=()=>{ps.push({name:'Spieler '+(ps.length+1),hand:[],loki:null});again()};
+    $('mstart').onclick=()=>{ps.forEach((p,i)=>{p.name=p.name.trim()||'Spieler '+(i+1)});a.phase='play';a.pi=Math.max(0,ps.findIndex(p=>p.hand.length<MR_HAND));again()};
+    return;
+  }
+  const ready=()=>ps.every(p=>p.hand.length===MR_HAND);
+  if(a.phase==='play'){
+    const cur=ps[a.pi],taken={};ps.forEach(p=>{if(p!==cur)p.hand.forEach(id=>{taken[id]=p.name})});
+    box.innerHTML=`<div class="mrwho">${ps.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===a.pi}" style="--pc:var(${PCOL(i)});--pon:var(${PCOL(i).replace('c','on')})"><b>${esc(p.name)}</b><small></small></button>`).join('')}</div><div id="mrbox"></div>`;
+    const tabs=()=>ps.forEach((p,i)=>{box.querySelector(`[data-p="${i}"] small`).textContent=p.hand.length===MR_HAND?mrNum(mrRes(p).total)+' Punkte':p.hand.length+' von '+MR_HAND});
+    box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{a.pi=+b.dataset.p;mrQ='';again();window.scrollTo(0,0)});
+    const next=()=>{for(let k=1;k<ps.length;k++){const i=(a.pi+k)%ps.length;if(ps[i].hand.length<MR_HAND)return i}return -1};
+    mrPicker($('mrbox'),cur,taken,full=>`${full?`<button class="btn pri full" id="mnext" style="margin-top:14px;--acc:var(--c3);--on:var(--on3)">${ready()?'Zum Ergebnis':'Weiter: '+esc(ps[next()].name)}</button>`:''}<button class="btn ghost full" id="mback" style="margin-top:10px">Spieler ändern</button>`,()=>{
+      tabs();
+      if($('mnext'))$('mnext').onclick=()=>{if(ready())a.phase='done';else a.pi=next();again();window.scrollTo(0,0)};
+      $('mback').onclick=()=>{a.phase='setup';again();window.scrollTo(0,0)};
+    });
+    return;
+  }
+  const res=ps.map((p,k)=>({k,name:p.name,r:mrRes(p)})).sort((x,y)=>y.r.total-x.r.total),pos=r=>res.findIndex(x=>x.r.total===r.r.total)+1;
+  const tie=res.filter(r=>pos(r)===1).length>1;
+  box.innerHTML=`<h2 style="margin-bottom:12px">Ergebnis</h2>
+  <div class="podium">${res.map(r=>`<div class="rank ${pos(r)===1?'first':''}"><span class="pos">${pos(r)}.</span><b>${esc(r.name)}</b><span class="sc">${mrNum(r.r.total)}</span></div>`).join('')}</div>
+  ${tie?'<p class="note">Gleichstand: Die Führenden teilen sich den Sieg.</p>':''}
+  <div class="hist" style="margin-top:14px">${res.map(r=>`<details class="h"><summary><b style="flex:1">${esc(r.name)}: so gerechnet</b><span class="mut">▾</span></summary><div class="body">${mrRows(r.r)}</div></details>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="medit">Korrigieren</button><button class="btn pri grow" id="msave" style="--acc:var(--c3);--on:var(--on3)">Wertung speichern</button></div>
+  <button class="btn ghost full" id="mnew" style="margin-top:10px">Neue Wertung, gleiche Spieler</button>`;
+  const clear=()=>{ps.forEach(p=>{p.hand=[];p.loki=null});a.pi=0};
+  $('medit').onclick=()=>{a.phase='play';a.pi=0;again()};
+  $('mnew').onclick=()=>{clear();a.phase='play';again();window.scrollTo(0,0)};
+  $('msave').onclick=()=>{if(!addResult({id:Date.now(),ts:Date.now(),game:S.game,mode:'alle',players:ps.map(p=>mrRec(p,p.name))}))return;clear();a.phase='setup';again();toast('Wertung gespeichert')};
 }
 
 /* ---------- Rundenwertung (Flip 7, Auf die Nüsse) ---------- */
@@ -759,6 +1142,8 @@ $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.
 let results=store.get('results',[]);
 if(!Array.isArray(results))results=[];results=results.filter(r=>r&&typeof r==='object'&&Array.isArray(r.players));
 function addResult(r){results.unshift(r);if(!store.set('results',results)){results.shift();toast('Speicher voll. Bitte alte Wertungen mit Foto löschen.');return false}renderHist();return true}
+const mrHist=r=>r.players.map(p=>`<div class="scroll" style="margin-bottom:12px"><table><thead><tr><th>${esc(p.name)}</th><th>Punkte</th></tr></thead>
+  <tbody>${(Array.isArray(p.hand)?p.hand:[]).map(h=>`<tr><td>${esc(h[0])}</td><td>${h[1]==null?'aus':esc(h[1])}</td></tr>`).join('')}</tbody><tfoot><tr><td>Gesamt</td><td>${esc(p.total)}</td></tr></tfoot></table></div>`).join('');
 const MODE_N={mein:'Mein Blatt',alle:'Alle Spieler',foto:'Foto',runden:'Runden'};
 function renderHist(){
   if(!results.length){$('hist').innerHTML='<div class="empty">Noch keine Wertungen gespeichert.</div>';return}
@@ -767,9 +1152,9 @@ function renderHist(){
     return `<details class="h"><summary><span class="dot" style="background:var(${r.mode==='alle'?'--c2':r.mode==='foto'?'--c4':r.mode==='runden'?'--c3':'--c1'})"></span>
       <span class="grow" style="flex:1"><b>${esc(ps[0].name)} ${ps[0].total}</b>${ps.length>1?` <span class="mut small">vor ${ps.slice(1).map(p=>esc(p.name)+' '+p.total).join(', ')}</span>`:''}<br><span class="mut small">${esc(g.name)} · ${MODE_N[r.mode]||''} · ${fmtDate(r.ts)}</span></span></summary>
       <div class="body">${r.img?`<img src="${r.img}" alt="Foto zur Wertung">`:''}
-        <div class="scroll"><table><thead><tr><th>${g.kind==='rounds'?'Runde':'Karte'}</th>${r.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead>
+        ${g.kind==='cards'?mrHist(r):`<div class="scroll"><table><thead><tr><th>${g.kind==='rounds'?'Runde':'Karte'}</th>${r.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead>
         <tbody>${(g.kind==='rounds'?Array.from({length:r.rounds||0},(_,x)=>({key:'r'+(x+1),label:String(x+1)})):g.steps).map(s=>`<tr><td>${s.label}</td>${r.players.map(p=>`<td>${(p.v||{})[s.key]||(g.endNow&&(p.v||{})[s.key]==null?'–':0)}</td>`).join('')}</tr>`).join('')}</tbody>
-        <tfoot><tr><td>Gesamt</td>${r.players.map(p=>`<td>${p.total}</td>`).join('')}</tr></tfoot></table></div>
+        <tfoot><tr><td>Gesamt</td>${r.players.map(p=>`<td>${p.total}</td>`).join('')}</tr></tfoot></table></div>`}
         <button class="btn ghost full" data-del="${r.id}" style="margin-top:10px">Löschen</button></div></details>`}).join('');
   $('hist').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich löschen? Nochmal tippen';b.style.color='var(--c1)';return}
@@ -807,7 +1192,7 @@ function fixGap(){try{const st=matchMedia('(display-mode: standalone)').matches|
   const g=Math.max(0,Math.round(screen.height-window.innerHeight));const r=document.documentElement.style;
   r.setProperty('--gap',(g>0&&g<80?g:0)+'px');fit()}catch(e){}}
 addEventListener('resize',fixGap);
-const APP_VERSION='0.18';
+const APP_VERSION='0.19';
 function showErr(e){try{console.error(e);const d=document.createElement('div');d.className='errbox';d.textContent='Fehler: '+(e&&e.message||e);document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}catch(x){}}
 window.addEventListener('error',ev=>showErr(ev.error||ev.message));
 function start(){setTimeout(fixGap,50);$('ver').textContent='Version '+APP_VERSION+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' · installierte App':'');
